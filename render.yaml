@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: gold-store
+    runtime: docker
+    plan: free
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATA_DIR
+        value: /app/data
+      - key: NODE_ENV
+        value: production
