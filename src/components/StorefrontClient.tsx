@@ -230,22 +230,30 @@ export function StorefrontClient() {
             </div>
           </div>
 
-          <a
-            href={`tel:${supportPhone}`}
-            className="flex items-center justify-center sm:justify-start gap-3 group"
-          >
-            <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-700 shrink-0 group-hover:bg-emerald-100 transition-colors">
+          <div className="flex items-center justify-center sm:justify-start gap-3">
+            <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-700 shrink-0">
               <PhoneCall className="w-5 h-5" />
             </div>
             <div>
               <div className="text-sm font-bold text-stone-900">
                 {locale === "ar" ? "لضمان ثقتك والتواصل المباشر" : "Customer Trust & Support"}
               </div>
-              <div className="text-xs font-mono font-bold text-[#9A7B56]" dir="ltr">
-                {supportPhone}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs font-mono font-bold">
+                <a href={`tel:${supportPhone}`} className="text-[#9A7B56] hover:underline" dir="ltr">
+                  📞 {supportPhone}
+                </a>
+                <a
+                  href="https://wa.me/970595854867"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-700 hover:underline"
+                  dir="ltr"
+                >
+                  💬 +970595854867
+                </a>
               </div>
             </div>
-          </a>
+          </div>
         </div>
       </section>
 

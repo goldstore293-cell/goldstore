@@ -46,13 +46,13 @@ export function Navbar() {
           locale,
           settings.currency_symbol_ar,
           settings.currency_symbol_en
-        )} • للتواصل والدعم والثقة: ${supportPhone}`
+        )} • اتصال مباشر: ${supportPhone} • واتساب: +970595854867`
       : `Delivery: ${formatPrice(
           settings.shipping_fee,
           locale,
           settings.currency_symbol_ar,
           settings.currency_symbol_en
-        )} • Customer Support: ${supportPhone}`
+        )} • Call: ${supportPhone} • WhatsApp: +970595854867`
     : "";
 
   return (
