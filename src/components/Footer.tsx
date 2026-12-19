@@ -39,7 +39,16 @@ export function Footer() {
               className="inline-flex items-center gap-1.5 font-mono font-bold text-[#D8B48A] hover:underline"
               dir="ltr"
             >
-              📞 {settings?.support_phone || "0566802016"}
+              📞 {locale === "ar" ? "اتصال:" : "Call:"} {settings?.support_phone || "0566802016"}
+            </a>
+            <a
+              href="https://wa.me/970595854867"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-mono font-bold text-emerald-400 hover:underline"
+              dir="ltr"
+            >
+              💬 {locale === "ar" ? "واتساب:" : "WhatsApp:"} +970595854867
             </a>
             <span className="font-mono text-stone-400" dir="ltr">
               goldstore293@gmail.com

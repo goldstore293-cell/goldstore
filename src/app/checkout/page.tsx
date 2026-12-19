@@ -326,14 +326,25 @@ export default function CheckoutPage() {
                     : "For full confidence and live order support, reach us directly anytime:"}
                 </div>
               </div>
-              <a
-                href={`tel:${settings?.support_phone || "0566802016"}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-stone-900 text-white text-xs font-mono font-bold shrink-0 self-start sm:self-center"
-                dir="ltr"
-              >
-                <PhoneCall className="w-3.5 h-3.5 text-[#D8B48A]" />
-                {settings?.support_phone || "0566802016"}
-              </a>
+              <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
+                <a
+                  href={`tel:${settings?.support_phone || "0566802016"}`}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-stone-900 text-white text-xs font-mono font-bold"
+                  dir="ltr"
+                >
+                  <PhoneCall className="w-3.5 h-3.5 text-[#D8B48A]" />
+                  {settings?.support_phone || "0566802016"}
+                </a>
+                <a
+                  href="https://wa.me/970595854867"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#25D366] text-white text-xs font-mono font-bold"
+                  dir="ltr"
+                >
+                  WhatsApp +970595854867
+                </a>
+              </div>
             </div>
 
             <div className="space-y-3">
