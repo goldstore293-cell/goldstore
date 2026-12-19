@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, Heart, ShoppingBag, Star, Check } from "lucide-react";
+import { X, Heart, ShoppingBag, Star, Check, Store } from "lucide-react";
 import type { Product, ProductColor } from "@/lib/types";
 import { useStore } from "@/context/StoreContext";
 import { formatPrice } from "@/lib/i18n";
@@ -41,6 +41,9 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
     if (product.stock <= 0) return;
     addToCart({
       productId: product.id,
+      shopId: product.shop_id,
+      shop_name_ar: product.shop_name_ar,
+      shop_name_en: product.shop_name_en,
       name_ar: product.name_ar,
       name_en: product.name_en,
       price: product.price,
@@ -83,6 +86,11 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
         {/* Details */}
         <div className="p-6 sm:p-8 flex flex-col justify-between">
           <div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#C29B72]/40 text-xs font-bold text-[#9A7B56] mb-3">
+              <Store className="w-3.5 h-3.5" />
+              <span>{locale === "ar" ? product.shop_name_ar : product.shop_name_en}</span>
+            </div>
+
             <div className="flex items-center gap-3 text-xs font-medium text-stone-500">
               <span className="uppercase tracking-wider text-[#9A7B56]">
                 {t.categories[product.category]}
@@ -183,40 +191,19 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
               </div>
             </div>
 
-            {/* Wholesale Quantity Quick Selector */}
-            <div className="mt-5">
-              <div className="text-xs font-semibold text-stone-700 mb-2">
-                {locale === "ar" ? "الكمية المطلوبة (للمحلات والتجار)" : "Order Quantity (Wholesale / Sample)"}
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                {[
-                  { qty: 1, label: locale === "ar" ? "1 (عينة)" : "1 (Sample)" },
-                  { qty: 6, label: locale === "ar" ? "6 (نصف دزينة)" : "6 (Half Dozen)" },
-                  { qty: 12, label: locale === "ar" ? "12 (دزينة)" : "12 (Dozen)" },
-                ].map((opt) => (
-                  <button
-                    key={opt.qty}
-                    type="button"
-                    disabled={product.stock < opt.qty}
-                    onClick={() => setQuantity(opt.qty)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors disabled:opacity-40 ${
-                      quantity === opt.qty
-                        ? "bg-[#9A7B56] text-white border-[#9A7B56]"
-                        : "bg-stone-50 text-stone-700 border-stone-200 hover:border-stone-400"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-                <input
-                  type="number"
-                  min={1}
-                  max={Math.max(1, product.stock)}
-                  value={quantity}
-                  onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
-                  className="w-16 px-2.5 py-1.5 rounded-xl bg-stone-50 border border-stone-200 text-xs font-bold text-center"
-                />
-              </div>
+            {/* Quantity Selector */}
+            <div className="mt-5 flex items-center gap-3">
+              <span className="text-xs font-semibold text-stone-700">
+                {locale === "ar" ? "الكمية:" : "Quantity:"}
+              </span>
+              <input
+                type="number"
+                min={1}
+                max={Math.max(1, product.stock)}
+                value={quantity}
+                onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
+                className="w-20 px-3 py-1.5 rounded-xl bg-stone-50 border border-stone-200 text-xs font-bold text-center"
+              />
             </div>
           </div>
 

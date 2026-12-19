@@ -23,12 +23,14 @@ export function Navbar() {
 
   const navLinks = [
     { href: "/", label: t.nav.home },
-    { href: "/#catalog", label: t.nav.shop },
-    { href: "/?category=women#catalog", label: t.nav.women },
-    { href: "/?category=men#catalog", label: t.nav.men },
-    { href: "/?category=kids#catalog", label: t.nav.kids },
-    { href: "/?category=accessories#catalog", label: t.nav.accessories },
+    { href: "/#shops", label: t.nav.shops },
+    { href: "/?category=women_clothing#catalog", label: t.nav.women_clothing },
+    { href: "/?category=men_clothing#catalog", label: t.nav.men_clothing },
+    { href: "/?category=kids_clothing#catalog", label: t.nav.kids_clothing },
+    { href: "/?category=perfumes#catalog", label: t.nav.perfumes },
   ];
+
+  const supportPhone = settings?.support_phone || "0566802016";
 
   const freeShippingText = settings
     ? settings.free_shipping_threshold > 0
@@ -39,18 +41,18 @@ export function Navbar() {
           settings.currency_symbol_en
         )}`
       : locale === "ar"
-      ? `سعر التوصيل لجميع المناطق: ${formatPrice(
+      ? `سعر التوصيل: ${formatPrice(
           settings.shipping_fee,
           locale,
           settings.currency_symbol_ar,
           settings.currency_symbol_en
-        )}`
-      : `Flat-rate delivery: ${formatPrice(
+        )} • للتواصل والدعم والثقة: ${supportPhone}`
+      : `Delivery: ${formatPrice(
           settings.shipping_fee,
           locale,
           settings.currency_symbol_ar,
           settings.currency_symbol_en
-        )}`
+        )} • Customer Support: ${supportPhone}`
     : "";
 
   return (

@@ -521,6 +521,9 @@ function AccountContent() {
                         onClick={() =>
                           addToCart({
                             productId: p.id,
+                            shopId: p.shop_id,
+                            shop_name_ar: p.shop_name_ar,
+                            shop_name_en: p.shop_name_en,
                             name_ar: p.name_ar,
                             name_en: p.name_en,
                             price: p.price,

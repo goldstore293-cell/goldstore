@@ -66,6 +66,8 @@ export async function POST(req: Request) {
     let subtotal = 0;
     const verifiedItems: Array<{
       product_id: number;
+      shop_name_ar: string;
+      shop_name_en: string;
       product_name_ar: string;
       product_name_en: string;
       product_image: string;
@@ -80,7 +82,14 @@ export async function POST(req: Request) {
       const productId = Number(item.productId);
       const qty = Math.max(1, Number(item.quantity || 1));
       const prod = db
-        .prepare("SELECT * FROM products WHERE id = ?")
+        .prepare(`
+          SELECT p.id, p.name_ar, p.name_en, p.image_url, p.price, p.stock,
+                 COALESCE(s.name_ar, 'Gold Store') as shop_name_ar,
+                 COALESCE(s.name_en, 'Gold Store') as shop_name_en
+          FROM products p
+          LEFT JOIN shops s ON p.shop_id = s.id
+          WHERE p.id = ?
+        `)
         .get(productId) as
         | {
             id: number;
@@ -89,6 +98,8 @@ export async function POST(req: Request) {
             image_url: string;
             price: number;
             stock: number;
+            shop_name_ar: string;
+            shop_name_en: string;
           }
         | undefined;
 
@@ -108,6 +119,8 @@ export async function POST(req: Request) {
       subtotal += prod.price * qty;
       verifiedItems.push({
         product_id: prod.id,
+        shop_name_ar: prod.shop_name_ar,
+        shop_name_en: prod.shop_name_en,
         product_name_ar: prod.name_ar,
         product_name_en: prod.name_en,
         product_image: prod.image_url,
@@ -179,9 +192,9 @@ export async function POST(req: Request) {
     const orderId = Number(orderRes.lastInsertRowid);
     const insertItem = db.prepare(`
       INSERT INTO order_items (
-        order_id, product_id, product_name_ar, product_name_en, product_image,
+        order_id, product_id, shop_name_ar, shop_name_en, product_name_ar, product_name_en, product_image,
         size, color_ar, color_en, quantity, unit_price
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
     const deductStock = db.prepare(
       "UPDATE products SET stock = MAX(0, stock - ?) WHERE id = ?"
@@ -191,6 +204,8 @@ export async function POST(req: Request) {
       insertItem.run(
         orderId,
         vi.product_id,
+        vi.shop_name_ar,
+        vi.shop_name_en,
         vi.product_name_ar,
         vi.product_name_en,
         vi.product_image,

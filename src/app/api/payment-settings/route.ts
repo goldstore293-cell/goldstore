@@ -20,6 +20,7 @@ export async function PUT(req: Request) {
     UPDATE payment_settings
     SET store_name_ar = ?,
         store_name_en = ?,
+        support_phone = ?,
         currency_code = ?,
         currency_symbol_ar = ?,
         currency_symbol_en = ?,
@@ -45,6 +46,7 @@ export async function PUT(req: Request) {
   `).run(
     String(body.store_name_ar || "Gold Store").trim(),
     String(body.store_name_en || "Gold Store").trim(),
+    String(body.support_phone || "0566802016").trim(),
     String(body.currency_code || "ILS").trim(),
     String(body.currency_symbol_ar || "₪").trim(),
     String(body.currency_symbol_en || "₪").trim(),

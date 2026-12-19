@@ -9,29 +9,52 @@ import {
   Sparkles,
   Truck,
   ShieldCheck,
-  RefreshCw,
+  PhoneCall,
+  Store,
+  MapPin,
+  X,
 } from "lucide-react";
-import type { Product, ProductCategory } from "@/lib/types";
+import type { Product, ProductCategory, Shop } from "@/lib/types";
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "./ProductCard";
 import { ProductModal } from "./ProductModal";
 
 const CATEGORIES: Array<"all" | ProductCategory> = [
   "all",
-  "women",
-  "men",
-  "kids",
-  "accessories",
-  "footwear",
+  "women_clothing",
+  "women_shoes",
+  "men_clothing",
+  "men_shoes",
+  "kids_clothing",
+  "perfumes",
+  "bags",
 ];
 
-const SIZES = ["all", "XS", "S", "M", "L", "XL", "XXL", "One Size", "40", "42", "44", "4-5Y", "6-7Y"];
+const SIZES = [
+  "all",
+  "XS",
+  "S",
+  "M",
+  "L",
+  "XL",
+  "XXL",
+  "36",
+  "38",
+  "40",
+  "42",
+  "44",
+  "50ml",
+  "100ml",
+  "One Size",
+];
 
 export function StorefrontClient() {
-  const { locale, t } = useStore();
+  const { locale, t, settings } = useStore();
   const searchParams = useSearchParams();
   const urlCategory = searchParams.get("category") as ProductCategory | null;
 
+  const [shops, setShops] = useState<Shop[]>([]);
+  const [selectedShopId, setSelectedShopId] = useState<number>(0);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState<"all" | ProductCategory>(
@@ -47,6 +70,13 @@ export function StorefrontClient() {
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
 
   useEffect(() => {
+    fetch("/api/shops", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : { shops: [] }))
+      .then((d) => setShops(d.shops || []))
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
     if (urlCategory && CATEGORIES.includes(urlCategory)) {
       setCategory(urlCategory);
     }
@@ -58,6 +88,7 @@ export function StorefrontClient() {
       setLoading(true);
       try {
         const params = new URLSearchParams();
+        if (selectedShopId > 0) params.set("shopId", String(selectedShopId));
         if (category !== "all") params.set("category", category);
         if (search.trim()) params.set("search", search.trim());
         if (size !== "all") params.set("size", size);
@@ -82,7 +113,12 @@ export function StorefrontClient() {
     }
     load();
     return () => controller.abort();
-  }, [category, search, size, color, minPrice, maxPrice, sort]);
+  }, [selectedShopId, category, search, size, color, minPrice, maxPrice, sort]);
+
+  const selectedShop = useMemo(
+    () => shops.find((s) => s.id === selectedShopId) || null,
+    [shops, selectedShopId]
+  );
 
   const availableColors = useMemo(() => {
     const map = new Map<string, { name_ar: string; name_en: string; hex: string }>();
@@ -95,6 +131,7 @@ export function StorefrontClient() {
   }, [products]);
 
   const resetFilters = () => {
+    setSelectedShopId(0);
     setCategory("all");
     setSearch("");
     setSize("all");
@@ -103,6 +140,14 @@ export function StorefrontClient() {
     setMaxPrice("");
     setSort("featured");
   };
+
+  const handleSelectShop = (shopId: number) => {
+    setSelectedShopId(shopId);
+    setCategory("all");
+    document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const supportPhone = settings?.support_phone || "0566802016";
 
   return (
     <div>
@@ -114,17 +159,17 @@ export function StorefrontClient() {
             alt={t.brand}
             className="w-full h-full object-cover object-center opacity-75"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/40 to-stone-950/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/45 to-stone-950/20" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-40">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-36">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-stone-100 text-xs font-semibold tracking-wider border border-white/20">
               <Sparkles className="w-3.5 h-3.5 text-[#D8B48A]" />
               {t.hero.badge}
             </span>
 
-            <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.15] font-serif-display">
+            <h1 className="mt-5 text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.18] font-serif-display">
               {t.hero.title}
             </h1>
 
@@ -134,89 +179,207 @@ export function StorefrontClient() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
-                href="#catalog"
+                href="#shops"
                 className="px-7 py-3.5 rounded-full bg-white text-stone-950 text-sm font-bold hover:bg-stone-100 transition-colors shadow-lg"
               >
                 {t.hero.ctaPrimary}
               </a>
-              <button
-                type="button"
-                onClick={() => {
-                  setCategory("accessories");
-                  document
-                    .getElementById("catalog")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
+              <a
+                href="#catalog"
                 className="px-7 py-3.5 rounded-full bg-white/15 backdrop-blur-md text-white border border-white/30 text-sm font-semibold hover:bg-white/25 transition-colors"
               >
                 {t.hero.ctaSecondary}
-              </button>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Value Proposition Strip */}
+      {/* Value Proposition & Customer Trust Strip */}
       <section className="bg-white border-b border-stone-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-start">
           <div className="flex items-center justify-center sm:justify-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-[#9A7B56]">
+            <div className="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-[#9A7B56] shrink-0">
               <Truck className="w-5 h-5" />
             </div>
             <div>
               <div className="text-sm font-bold text-stone-900">
-                {locale === "ar" ? "توريد وتوصيل سريع للمحلات" : "Fast Supply to Retail Shops"}
+                {locale === "ar" ? "توصيل سريع — 20 ₪ فقط" : "Fast Delivery — ₪20 Flat"}
               </div>
               <div className="text-xs text-stone-500">
                 {locale === "ar"
-                  ? "توصيل ثابت 20 ₪ لجميع المناطق والمدن"
-                  : "Flat-rate ₪20 delivery to all cities"}
+                  ? "توصيل مباشر من المحل إلى باب منزلك"
+                  : "Direct from your chosen shop to your door"}
               </div>
             </div>
           </div>
+
           <div className="flex items-center justify-center sm:justify-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-[#9A7B56]">
+            <div className="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-[#9A7B56] shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
               <div className="text-sm font-bold text-stone-900">
-                {locale === "ar" ? "دفع آمن ومريح للتجار" : "Flexible B2B Payments"}
+                {locale === "ar" ? "دفع آمن مسبق عبر الموقع" : "Secure Online Prepayment"}
               </div>
               <div className="text-xs text-stone-500">
                 {locale === "ar"
-                  ? "محفظة بال بي (PalPay)، جوال بي (Jawwal Pay)، تحويل بنكي"
-                  : "PalPay, Jawwal Pay, Bank Transfer & COD"}
+                  ? "محفظة بال بي (PalPay)، جوال بي (Jawwal Pay)، وتحويل بنكي"
+                  : "PalPay, Jawwal Pay & Bank Transfer"}
               </div>
             </div>
           </div>
-          <div className="flex items-center justify-center sm:justify-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-[#9A7B56]">
-              <RefreshCw className="w-5 h-5" />
+
+          <a
+            href={`tel:${supportPhone}`}
+            className="flex items-center justify-center sm:justify-start gap-3 group"
+          >
+            <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-700 shrink-0 group-hover:bg-emerald-100 transition-colors">
+              <PhoneCall className="w-5 h-5" />
             </div>
             <div>
               <div className="text-sm font-bold text-stone-900">
-                {locale === "ar" ? "موديلات حصرية للمحلات" : "Exclusive Boutique Styles"}
+                {locale === "ar" ? "لضمان ثقتك والتواصل المباشر" : "Customer Trust & Support"}
               </div>
-              <div className="text-xs text-stone-500">
-                {locale === "ar"
-                  ? "ملابس، أحذية وحقائب عصرية بكميات مرنة (قطعة أو دزينة)"
-                  : "Apparel, footwear & bags in flexible single or pack quantities"}
+              <div className="text-xs font-mono font-bold text-[#9A7B56]" dir="ltr">
+                {supportPhone}
               </div>
             </div>
+          </a>
+        </div>
+      </section>
+
+      {/* Participating Shops Section */}
+      <section
+        id="shops"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9A7B56] mb-1">
+              <Store className="w-4 h-4" />
+              <span>{locale === "ar" ? "اختر المحل وتصفح بضاعته" : "CHOOSE A SHOP"}</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-stone-900 font-serif-display">
+              {locale === "ar" ? "المحلات المتوفرة في Gold Store" : "Participating Shops"}
+            </h2>
           </div>
+
+          {selectedShopId > 0 && (
+            <button
+              type="button"
+              onClick={() => setSelectedShopId(0)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-stone-200/80 text-stone-800 text-xs font-semibold hover:bg-stone-300 self-start sm:self-auto"
+            >
+              <X className="w-3.5 h-3.5" />
+              {locale === "ar" ? "عرض منتجات جميع المحلات" : "Show All Shops"}
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {shops.map((shop) => {
+            const isSelected = selectedShopId === shop.id;
+            return (
+              <button
+                key={shop.id}
+                type="button"
+                onClick={() => handleSelectShop(shop.id)}
+                className={`text-start group rounded-2xl overflow-hidden border transition-all duration-200 bg-white flex flex-col ${
+                  isSelected
+                    ? "border-stone-900 ring-2 ring-stone-900/15 shadow-md"
+                    : "border-stone-200/80 hover:border-stone-400 hover:shadow-sm"
+                }`}
+              >
+                <div className="relative h-32 w-full bg-stone-100 overflow-hidden">
+                  <img
+                    src={shop.image_url}
+                    alt={locale === "ar" ? shop.name_ar : shop.name_en}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+                  <span className="absolute top-2.5 start-2.5 px-2.5 py-0.5 rounded-full bg-white/90 text-stone-900 text-[10px] font-bold">
+                    {t.categories[shop.specialty]}
+                  </span>
+                  {shop.city && (
+                    <span className="absolute bottom-2 start-2.5 inline-flex items-center gap-1 text-[11px] text-white/95 font-medium">
+                      <MapPin className="w-3 h-3" />
+                      {shop.city}
+                    </span>
+                  )}
+                </div>
+
+                <div className="p-3.5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-sm font-bold text-stone-900 line-clamp-1 group-hover:text-[#9A7B56] transition-colors">
+                      {locale === "ar" ? shop.name_ar : shop.name_en}
+                    </h3>
+                    <p className="text-xs text-stone-500 mt-1 line-clamp-2">
+                      {locale === "ar" ? shop.description_ar : shop.description_en}
+                    </p>
+                  </div>
+                  <div className="mt-3 pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] font-semibold">
+                    <span className="text-stone-500">
+                      {shop.products_count ?? 0} {t.filters.resultsCount}
+                    </span>
+                    <span className="text-[#9A7B56]">
+                      {locale === "ar" ? "دخول المحل ←" : "Enter Shop →"}
+                    </span>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </section>
 
       {/* Catalog Section */}
       <section
         id="catalog"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8"
       >
+        {/* Active Shop Banner */}
+        {selectedShop && (
+          <div className="mb-6 bg-stone-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <img
+                src={selectedShop.image_url}
+                alt={locale === "ar" ? selectedShop.name_ar : selectedShop.name_en}
+                className="w-14 h-14 rounded-xl object-cover border border-white/20 shrink-0"
+              />
+              <div>
+                <div className="text-xs text-[#D8B48A] font-semibold">
+                  {locale === "ar" ? "أنت تتصفح الآن منتجات محل:" : "Browsing Shop:"}
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold">
+                  {locale === "ar" ? selectedShop.name_ar : selectedShop.name_en}
+                </h3>
+                <p className="text-xs text-stone-300 mt-0.5">
+                  {locale === "ar"
+                    ? selectedShop.description_ar
+                    : selectedShop.description_en}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedShopId(0)}
+              className="px-4 py-2 rounded-full bg-white text-stone-900 text-xs font-bold hover:bg-stone-100 self-start sm:self-center shrink-0"
+            >
+              {locale === "ar" ? "العودة لجميع المحلات" : "All Shops"}
+            </button>
+          </div>
+        )}
+
         {/* Header & Category Tabs */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-stone-900 font-serif-display">
-              {t.nav.shop}
+              {selectedShop
+                ? locale === "ar"
+                  ? `منتجات ${selectedShop.name_ar}`
+                  : `${selectedShop.name_en} Products`
+                : t.nav.shop}
             </h2>
             <p className="text-sm text-stone-500 mt-1">
               {products.length} {t.filters.resultsCount}
@@ -229,7 +392,7 @@ export function StorefrontClient() {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+                className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${
                   category === cat
                     ? "bg-stone-900 text-white shadow-sm"
                     : "bg-white text-stone-700 border border-stone-200 hover:border-stone-400"
@@ -244,19 +407,21 @@ export function StorefrontClient() {
         {/* Search + Sort + Filter Toggle Bar */}
         <div className="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-xs mb-6 space-y-4">
           <div className="flex flex-col sm:flex-row gap-3">
-            {/* Search */}
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-stone-400 absolute top-1/2 -translate-y-1/2 start-3.5" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder={t.filters.searchPlaceholder}
+                placeholder={
+                  locale === "ar"
+                    ? "ابحث باسم المنتج أو اسم المحل (ملابس، أحذية، عطور...)"
+                    : "Search by product or shop name..."
+                }
                 className="w-full ps-10 pe-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-stone-900"
               />
             </div>
 
-            {/* Sort */}
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
@@ -268,7 +433,6 @@ export function StorefrontClient() {
               <option value="price_desc">{t.filters.sortPriceDesc}</option>
             </select>
 
-            {/* Filter Toggle */}
             <button
               type="button"
               onClick={() => setShowFilters(!showFilters)}
@@ -283,10 +447,8 @@ export function StorefrontClient() {
             </button>
           </div>
 
-          {/* Expanded Filters */}
           {showFilters && (
             <div className="pt-4 border-t border-stone-100 grid grid-cols-1 md:grid-cols-3 gap-5">
-              {/* Size */}
               <div>
                 <label className="block text-xs font-semibold text-stone-600 mb-2">
                   {t.filters.size}
@@ -309,7 +471,6 @@ export function StorefrontClient() {
                 </div>
               </div>
 
-              {/* Color */}
               <div>
                 <label className="block text-xs font-semibold text-stone-600 mb-2">
                   {t.filters.color}
@@ -345,7 +506,6 @@ export function StorefrontClient() {
                 </div>
               </div>
 
-              {/* Price Range + Reset */}
               <div>
                 <label className="block text-xs font-semibold text-stone-600 mb-2">
                   {t.filters.priceRange}
@@ -423,7 +583,6 @@ export function StorefrontClient() {
         )}
       </section>
 
-      {/* Quick View Modal */}
       <ProductModal
         product={activeProduct}
         onClose={() => setActiveProduct(null)}

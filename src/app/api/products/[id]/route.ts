@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDb, mapProductRow } from "@/lib/db";
+import { getDb, mapProductRow, type RawProductRow } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 
 export async function GET(
@@ -9,8 +9,12 @@ export async function GET(
   const { id } = await context.params;
   const db = getDb();
   const row = db
-    .prepare("SELECT * FROM products WHERE id = ?")
-    .get(Number(id)) as Parameters<typeof mapProductRow>[0] | undefined;
+    .prepare(`
+      SELECT p.*, s.name_ar as shop_name_ar, s.name_en as shop_name_en
+      FROM products p LEFT JOIN shops s ON p.shop_id = s.id
+      WHERE p.id = ?
+    `)
+    .get(Number(id)) as RawProductRow | undefined;
 
   if (!row) {
     return NextResponse.json({ error: "Product not found" }, { status: 404 });
@@ -41,11 +45,12 @@ export async function PUT(
 
   db.prepare(`
     UPDATE products
-    SET name_ar = ?, name_en = ?, description_ar = ?, description_en = ?,
+    SET shop_id = ?, name_ar = ?, name_en = ?, description_ar = ?, description_en = ?,
         price = ?, original_price = ?, category = ?, sizes_json = ?, colors_json = ?,
         image_url = ?, stock = ?, featured = ?, is_new = ?
     WHERE id = ?
   `).run(
+    Number(body.shop_id || 1),
     String(body.name_ar || "").trim(),
     String(body.name_en || "").trim(),
     String(body.description_ar || "").trim(),
@@ -54,7 +59,7 @@ export async function PUT(
     body.original_price !== null && body.original_price !== "" && body.original_price !== undefined
       ? Number(body.original_price)
       : null,
-    String(body.category || "women"),
+    String(body.category || "women_clothing"),
     JSON.stringify(Array.isArray(body.sizes) ? body.sizes : ["S", "M", "L"]),
     JSON.stringify(Array.isArray(body.colors) ? body.colors : []),
     String(body.image_url || "/images/women-coat.jpg").trim(),
@@ -65,8 +70,12 @@ export async function PUT(
   );
 
   const updated = db
-    .prepare("SELECT * FROM products WHERE id = ?")
-    .get(productId) as Parameters<typeof mapProductRow>[0];
+    .prepare(`
+      SELECT p.*, s.name_ar as shop_name_ar, s.name_en as shop_name_en
+      FROM products p LEFT JOIN shops s ON p.shop_id = s.id
+      WHERE p.id = ?
+    `)
+    .get(productId) as RawProductRow;
 
   return NextResponse.json({ product: mapProductRow(updated) });
 }

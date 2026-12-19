@@ -129,9 +129,16 @@ export function CartDrawer() {
                 <div className="flex-1 min-w-0 flex flex-col justify-between">
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-stone-900 line-clamp-2">
-                        {locale === "ar" ? item.name_ar : item.name_en}
-                      </h3>
+                      <div>
+                        {item.shop_name_ar && (
+                          <div className="text-[11px] font-semibold text-[#9A7B56] mb-0.5">
+                            {locale === "ar" ? item.shop_name_ar : item.shop_name_en}
+                          </div>
+                        )}
+                        <h3 className="text-sm font-semibold text-stone-900 line-clamp-2">
+                          {locale === "ar" ? item.name_ar : item.name_en}
+                        </h3>
+                      </div>
                       <button
                         type="button"
                         onClick={() =>

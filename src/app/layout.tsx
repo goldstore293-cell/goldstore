@@ -20,9 +20,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Gold Store | معرض الجملة لأصحاب المحلات التجارية",
+  title: "Gold Store | تسوّق من محلات الملابس والأحذية والعطور",
   description:
-    "Gold Store — معرض وتوريد الملابس والأحذية والحقائب العصرية المميزة لأصحاب المحلات التجارية بالشيكل الإسرائيلي مع الدفع عبر PalPay و Jawwal Pay.",
+    "Gold Store — سوق إلكتروني يضم أفضل محلات الملابس النسائية والرجالية والأطفال والأحذية والحقائب والعطور مع الطلب المباشر والدفع الآمن عبر PalPay و Jawwal Pay.",
   icons: {
     icon: "/images/gold-store-logo.jpg",
   },

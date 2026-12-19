@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Heart, ShoppingBag, Star, Eye } from "lucide-react";
+import { Heart, ShoppingBag, Star, Eye, Store } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { useStore } from "@/context/StoreContext";
 import { formatPrice } from "@/lib/i18n";
@@ -31,6 +31,9 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
     if (product.stock <= 0) return;
     addToCart({
       productId: product.id,
+      shopId: product.shop_id,
+      shop_name_ar: product.shop_name_ar,
+      shop_name_en: product.shop_name_en,
       name_ar: product.name_ar,
       name_en: product.name_en,
       price: product.price,
@@ -117,6 +120,12 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
       {/* Info */}
       <div className="p-4 flex-1 flex flex-col justify-between">
         <div>
+          <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9A7B56] mb-1 max-w-full">
+            <Store className="w-3 h-3 shrink-0" />
+            <span className="truncate">
+              {locale === "ar" ? product.shop_name_ar : product.shop_name_en}
+            </span>
+          </div>
           <div className="flex items-center justify-between gap-2 text-xs text-stone-500 mb-1">
             <span>{t.categories[product.category]}</span>
             <span className="inline-flex items-center gap-1 text-stone-700 font-medium">

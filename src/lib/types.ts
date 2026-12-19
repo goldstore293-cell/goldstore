@@ -1,11 +1,27 @@
 export type Locale = "ar" | "en";
 
 export type ProductCategory =
-  | "women"
-  | "men"
-  | "kids"
-  | "accessories"
-  | "footwear";
+  | "women_clothing"
+  | "women_shoes"
+  | "men_clothing"
+  | "men_shoes"
+  | "kids_clothing"
+  | "perfumes"
+  | "bags";
+
+export interface Shop {
+  id: number;
+  slug: string;
+  name_ar: string;
+  name_en: string;
+  description_ar: string;
+  description_en: string;
+  specialty: ProductCategory;
+  city: string;
+  image_url: string;
+  products_count?: number;
+  created_at: string;
+}
 
 export interface ProductColor {
   name_ar: string;
@@ -15,6 +31,9 @@ export interface ProductColor {
 
 export interface Product {
   id: number;
+  shop_id: number;
+  shop_name_ar: string;
+  shop_name_en: string;
   slug: string;
   name_ar: string;
   name_en: string;
@@ -47,6 +66,9 @@ export interface User {
 
 export interface CartItem {
   productId: number;
+  shopId: number;
+  shop_name_ar: string;
+  shop_name_en: string;
   name_ar: string;
   name_en: string;
   price: number;
@@ -70,6 +92,8 @@ export interface OrderItem {
   id: number;
   order_id: number;
   product_id: number;
+  shop_name_ar: string;
+  shop_name_en: string;
   product_name_ar: string;
   product_name_en: string;
   product_image: string;
@@ -106,6 +130,7 @@ export interface PaymentSettings {
   id: number;
   store_name_ar: string;
   store_name_en: string;
+  support_phone: string;
   currency_code: string;
   currency_symbol_ar: string;
   currency_symbol_en: string;

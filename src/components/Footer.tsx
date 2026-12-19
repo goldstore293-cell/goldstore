@@ -30,12 +30,21 @@ export function Footer() {
           </div>
           <p className="text-sm text-stone-400 mt-3 max-w-md leading-relaxed">
             {locale === "ar"
-              ? "وجهتك الأولى للأزياء العصرية الفاخرة بخامات طبيعية وتصاميم خالدة تناسب جميع أفراد العائلة مع الدفع الآمن عبر بال بي وجوال بي."
-              : "Your destination for contemporary luxury fashion crafted from natural fabrics, with seamless bilingual shopping and PalPay / Jawwal Pay checkout."}
+              ? "منصة Gold Store تجمع لك أفضل محلات الملابس النسائية والرجالية والأطفال والأحذية والحقائب والعطور في مكان واحد — اطلب مباشرة من المحل الذي تختاره بدفع آمن وتوصيل سريع."
+              : "Gold Store brings together the best local clothing, footwear, bags, and perfume shops in one place — order directly from your chosen store with secure online payment."}
           </p>
-          <p className="text-xs text-stone-400 mt-3 font-mono" dir="ltr">
-            goldstore293@gmail.com
-          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-stone-300">
+            <a
+              href={`tel:${settings?.support_phone || "0566802016"}`}
+              className="inline-flex items-center gap-1.5 font-mono font-bold text-[#D8B48A] hover:underline"
+              dir="ltr"
+            >
+              📞 {settings?.support_phone || "0566802016"}
+            </a>
+            <span className="font-mono text-stone-400" dir="ltr">
+              goldstore293@gmail.com
+            </span>
+          </div>
         </div>
 
         <div>
@@ -75,7 +84,6 @@ export function Footer() {
               "PalPay",
               "Jawwal Pay",
               locale === "ar" ? "تحويل بنكي" : "Bank Transfer",
-              locale === "ar" ? "الدفع عند الاستلام" : "COD",
             ].map(
               (pm) => (
                 <span

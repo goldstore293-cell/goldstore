@@ -18,6 +18,7 @@ import {
   X,
   Upload,
   Lock,
+  Store,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { formatPrice } from "@/lib/i18n";
@@ -28,6 +29,7 @@ import type {
   PaymentStatus,
   Product,
   ProductCategory,
+  Shop,
 } from "@/lib/types";
 
 interface AdminStats {
@@ -50,29 +52,52 @@ const IMAGE_PRESETS = [
   "/images/kids-set.jpg",
 ];
 
+const ALL_CATEGORIES: ProductCategory[] = [
+  "women_clothing",
+  "women_shoes",
+  "men_clothing",
+  "men_shoes",
+  "kids_clothing",
+  "perfumes",
+  "bags",
+];
+
 export default function AdminPage() {
   const { locale, t, user, authLoading, refreshUser, settings, refreshSettings, showToast } =
     useStore();
 
-  const [tab, setTab] = useState<"overview" | "products" | "orders" | "payments">(
+  const [tab, setTab] = useState<"overview" | "shops" | "products" | "orders" | "payments">(
     "overview"
   );
   const [stats, setStats] = useState<AdminStats | null>(null);
+  const [shops, setShops] = useState<Shop[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [paymentForm, setPaymentForm] = useState<PaymentSettings | null>(null);
   const [savingPayments, setSavingPayments] = useState(false);
 
+  // Shop modal form
+  const [editingShop, setEditingShop] = useState<Shop | null>(null);
+  const [showShopForm, setShowShopForm] = useState(false);
+  const [sNameAr, setSNameAr] = useState("");
+  const [sNameEn, setSNameEn] = useState("");
+  const [sDescAr, setSDescAr] = useState("");
+  const [sDescEn, setSDescEn] = useState("");
+  const [sSpecialty, setSSpecialty] = useState<ProductCategory>("women_clothing");
+  const [sCity, setSCity] = useState("");
+  const [sImageUrl, setSImageUrl] = useState("/images/women-coat.jpg");
+
   // Product modal form
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [showProductForm, setShowProductForm] = useState(false);
+  const [pShopId, setPShopId] = useState<number>(1);
   const [pNameAr, setPNameAr] = useState("");
   const [pNameEn, setPNameEn] = useState("");
   const [pDescAr, setPDescAr] = useState("");
   const [pDescEn, setPDescEn] = useState("");
   const [pPrice, setPPrice] = useState("");
   const [pOriginalPrice, setPOriginalPrice] = useState("");
-  const [pCategory, setPCategory] = useState<ProductCategory>("women");
+  const [pCategory, setPCategory] = useState<ProductCategory>("women_clothing");
   const [pSizes, setPSizes] = useState("S, M, L, XL");
   const [pColorAr, setPColorAr] = useState("أسود");
   const [pColorEn, setPColorEn] = useState("Black");
@@ -93,13 +118,15 @@ export default function AdminPage() {
   const symEn = settings?.currency_symbol_en || "₪";
 
   const loadAll = useCallback(async () => {
-    const [statsRes, prodRes, ordRes, payRes] = await Promise.all([
+    const [statsRes, shopsRes, prodRes, ordRes, payRes] = await Promise.all([
       fetch("/api/admin/stats", { cache: "no-store" }),
+      fetch("/api/shops", { cache: "no-store" }),
       fetch("/api/products", { cache: "no-store" }),
       fetch("/api/orders?scope=all", { cache: "no-store" }),
       fetch("/api/payment-settings", { cache: "no-store" }),
     ]);
     if (statsRes.ok) setStats((await statsRes.json()).stats);
+    if (shopsRes.ok) setShops((await shopsRes.json()).shops || []);
     if (prodRes.ok) setProducts((await prodRes.json()).products || []);
     if (ordRes.ok) setOrders((await ordRes.json()).orders || []);
     if (payRes.ok) setPaymentForm((await payRes.json()).settings);
@@ -126,15 +153,73 @@ export default function AdminPage() {
     }
   };
 
+  const openAddShop = () => {
+    setEditingShop(null);
+    setSNameAr("");
+    setSNameEn("");
+    setSDescAr("");
+    setSDescEn("");
+    setSSpecialty("women_clothing");
+    setSCity("");
+    setSImageUrl("/images/women-coat.jpg");
+    setShowShopForm(true);
+  };
+
+  const openEditShop = (s: Shop) => {
+    setEditingShop(s);
+    setSNameAr(s.name_ar);
+    setSNameEn(s.name_en);
+    setSDescAr(s.description_ar);
+    setSDescEn(s.description_en);
+    setSSpecialty(s.specialty);
+    setSCity(s.city);
+    setSImageUrl(s.image_url);
+    setShowShopForm(true);
+  };
+
+  const handleSaveShop = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const payload = {
+      name_ar: sNameAr,
+      name_en: sNameEn,
+      description_ar: sDescAr,
+      description_en: sDescEn,
+      specialty: sSpecialty,
+      city: sCity,
+      image_url: sImageUrl,
+    };
+    const url = editingShop ? `/api/shops/${editingShop.id}` : "/api/shops";
+    const method = editingShop ? "PUT" : "POST";
+    const res = await fetch(url, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok) {
+      setShowShopForm(false);
+      await loadAll();
+      showToast(locale === "ar" ? "تم حفظ المحل بنجاح" : "Shop saved successfully");
+    }
+  };
+
+  const handleDeleteShop = async (id: number) => {
+    const res = await fetch(`/api/shops/${id}`, { method: "DELETE" });
+    if (res.ok) {
+      await loadAll();
+      showToast(locale === "ar" ? "تم حذف المحل" : "Shop deleted");
+    }
+  };
+
   const openAddProduct = () => {
     setEditingProduct(null);
+    setPShopId(shops[0]?.id || 1);
     setPNameAr("");
     setPNameEn("");
     setPDescAr("");
     setPDescEn("");
     setPPrice("");
     setPOriginalPrice("");
-    setPCategory("women");
+    setPCategory("women_clothing");
     setPSizes("S, M, L, XL");
     setPColorAr("بيج");
     setPColorEn("Beige");
@@ -148,6 +233,7 @@ export default function AdminPage() {
 
   const openEditProduct = (p: Product) => {
     setEditingProduct(p);
+    setPShopId(p.shop_id);
     setPNameAr(p.name_ar);
     setPNameEn(p.name_en);
     setPDescAr(p.description_ar);
@@ -181,6 +267,7 @@ export default function AdminPage() {
       : [{ name_ar: pColorAr, name_en: pColorEn, hex: pColorHex }];
 
     const payload = {
+      shop_id: pShopId,
       name_ar: pNameAr,
       name_en: pNameEn,
       description_ar: pDescAr,
@@ -258,7 +345,10 @@ export default function AdminPage() {
     }
   };
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    target: "product" | "shop" = "product"
+  ) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadingImage(true);
@@ -268,7 +358,11 @@ export default function AdminPage() {
       const res = await fetch("/api/upload", { method: "POST", body: fd });
       const data = await res.json();
       if (res.ok && data.url) {
-        setPImageUrl(data.url);
+        if (target === "shop") {
+          setSImageUrl(data.url);
+        } else {
+          setPImageUrl(data.url);
+        }
         showToast(locale === "ar" ? "تم رفع الصورة بنجاح" : "Image uploaded!");
       } else {
         showToast(data.error || "Upload failed");
@@ -348,20 +442,31 @@ export default function AdminPage() {
           </h1>
           <p className="text-sm text-stone-500 mt-1">{t.admin.subtitle}</p>
         </div>
-        <button
-          type="button"
-          onClick={openAddProduct}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-stone-900 text-white text-xs sm:text-sm font-semibold hover:bg-stone-800 self-start sm:self-auto"
-        >
-          <Plus className="w-4 h-4" />
-          {t.admin.addProduct}
-        </button>
+        <div className="flex flex-wrap gap-2.5 self-start sm:self-auto">
+          <button
+            type="button"
+            onClick={openAddShop}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#9A7B56] text-white text-xs sm:text-sm font-semibold hover:opacity-95"
+          >
+            <Store className="w-4 h-4" />
+            {locale === "ar" ? "إضافة محل جديد" : "Add Shop"}
+          </button>
+          <button
+            type="button"
+            onClick={openAddProduct}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-stone-900 text-white text-xs sm:text-sm font-semibold hover:bg-stone-800"
+          >
+            <Plus className="w-4 h-4" />
+            {t.admin.addProduct}
+          </button>
+        </div>
       </div>
 
       {/* Tabs */}
       <div className="flex flex-wrap gap-2 mb-8">
         {[
           { id: "overview" as const, icon: LayoutDashboard, label: t.admin.tabs.overview },
+          { id: "shops" as const, icon: Store, label: `${locale === "ar" ? "المحلات" : "Shops"} (${shops.length})` },
           { id: "products" as const, icon: Package, label: `${t.admin.tabs.products} (${products.length})` },
           { id: "orders" as const, icon: ShoppingCart, label: `${t.admin.tabs.orders} (${orders.length})` },
           { id: "payments" as const, icon: CreditCard, label: t.admin.tabs.payments },
@@ -447,6 +552,58 @@ export default function AdminPage() {
         </div>
       )}
 
+      {/* Shops Tab */}
+      {tab === "shops" && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {shops.map((s) => (
+            <div
+              key={s.id}
+              className="bg-white rounded-3xl border border-stone-200/80 overflow-hidden flex flex-col"
+            >
+              <div className="h-36 bg-stone-100 relative">
+                <img
+                  src={s.image_url}
+                  alt={s.name_en}
+                  className="w-full h-full object-cover"
+                />
+                <span className="absolute top-3 start-3 px-3 py-1 rounded-full bg-white/90 text-xs font-bold text-stone-900">
+                  {t.categories[s.specialty]}
+                </span>
+              </div>
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-bold text-stone-900">
+                    {locale === "ar" ? s.name_ar : s.name_en}
+                  </h3>
+                  <p className="text-xs text-stone-500 mt-1">
+                    {s.city} • {s.products_count ?? 0} {t.filters.resultsCount}
+                  </p>
+                  <p className="text-xs text-stone-600 mt-2 line-clamp-2">
+                    {locale === "ar" ? s.description_ar : s.description_en}
+                  </p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-stone-100 flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openEditShop(s)}
+                    className="p-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700"
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteShop(s.id)}
+                    className="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* Products Tab */}
       {tab === "products" && (
         <div className="bg-white rounded-3xl border border-stone-200/80 overflow-hidden">
@@ -455,6 +612,7 @@ export default function AdminPage() {
               <thead className="bg-stone-50 border-b border-stone-200 text-xs text-stone-500">
                 <tr>
                   <th className="py-3.5 px-4 text-start">{locale === "ar" ? "المنتج" : "Product"}</th>
+                  <th className="py-3.5 px-4 text-start">{locale === "ar" ? "المحل" : "Shop"}</th>
                   <th className="py-3.5 px-4 text-start">{t.filters.category}</th>
                   <th className="py-3.5 px-4 text-start">{locale === "ar" ? "السعر" : "Price"}</th>
                   <th className="py-3.5 px-4 text-start">{locale === "ar" ? "المخزون" : "Stock"}</th>
@@ -480,6 +638,9 @@ export default function AdminPage() {
                           </div>
                         </div>
                       </div>
+                    </td>
+                    <td className="py-3.5 px-4 text-xs font-semibold text-[#9A7B56]">
+                      {locale === "ar" ? p.shop_name_ar : p.shop_name_en}
                     </td>
                     <td className="py-3.5 px-4 text-stone-600">
                       {t.categories[p.category]}
@@ -610,6 +771,23 @@ export default function AdminPage() {
                     </select>
                   </div>
                 </div>
+              </div>
+
+              {/* Order items with shop name */}
+              <div className="space-y-1.5 text-xs bg-stone-50 rounded-xl p-3">
+                {order.items.map((it) => (
+                  <div key={it.id} className="flex justify-between gap-2">
+                    <span>
+                      <strong className="text-[#9A7B56]">
+                        [{locale === "ar" ? it.shop_name_ar || "Gold Store" : it.shop_name_en || "Gold Store"}]
+                      </strong>{" "}
+                      {locale === "ar" ? it.product_name_ar : it.product_name_en} ({it.size}) × {it.quantity}
+                    </span>
+                    <span className="font-bold">
+                      {formatPrice(it.unit_price * it.quantity, locale, symAr, symEn)}
+                    </span>
+                  </div>
+                ))}
               </div>
 
               <div className="flex flex-wrap justify-between items-center text-xs sm:text-sm text-stone-600 gap-2">
@@ -747,6 +925,22 @@ export default function AdminPage() {
                 }
                 dir="ltr"
                 className="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-stone-600 mb-1">
+                {locale === "ar" ? "رقم التواصل والثقة للعملاء" : "Customer Trust & Support Phone"}
+              </label>
+              <input
+                value={paymentForm.support_phone}
+                onChange={(e) =>
+                  setPaymentForm({
+                    ...paymentForm,
+                    support_phone: e.target.value,
+                  })
+                }
+                dir="ltr"
+                className="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm font-mono"
               />
             </div>
             <div>
@@ -927,6 +1121,161 @@ export default function AdminPage() {
         </div>
       )}
 
+      {/* Add / Edit Shop Modal */}
+      {showShopForm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="fixed inset-0 bg-black/50"
+            onClick={() => setShowShopForm(false)}
+          />
+          <form
+            onSubmit={handleSaveShop}
+            className="relative z-10 bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-4 shadow-2xl"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-stone-100">
+              <h3 className="text-lg font-bold text-stone-900">
+                {editingShop
+                  ? locale === "ar"
+                    ? "تعديل المحل"
+                    : "Edit Shop"
+                  : locale === "ar"
+                  ? "إضافة محل جديد"
+                  : "Add New Shop"}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowShopForm(false)}
+                className="p-1.5 rounded-full hover:bg-stone-100"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
+                  اسم المحل (عربي) *
+                </label>
+                <input
+                  required
+                  value={sNameAr}
+                  onChange={(e) => setSNameAr(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
+                  Shop Name (English) *
+                </label>
+                <input
+                  required
+                  value={sNameEn}
+                  onChange={(e) => setSNameEn(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
+                  {locale === "ar" ? "تخصص المحل" : "Specialty"}
+                </label>
+                <select
+                  value={sSpecialty}
+                  onChange={(e) => setSSpecialty(e.target.value as ProductCategory)}
+                  className="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm"
+                >
+                  {ALL_CATEGORIES.map((c) => (
+                    <option key={c} value={c}>
+                      {t.categories[c]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
+                  {t.checkout.city}
+                </label>
+                <input
+                  value={sCity}
+                  onChange={(e) => setSCity(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
+                  وصف المحل (عربي)
+                </label>
+                <textarea
+                  rows={2}
+                  value={sDescAr}
+                  onChange={(e) => setSDescAr(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
+                  Shop Description (English)
+                </label>
+                <textarea
+                  rows={2}
+                  value={sDescEn}
+                  onChange={(e) => setSDescEn(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold text-stone-600 mb-1.5">
+                  {locale === "ar" ? "صورة / شعار المحل" : "Shop Cover / Logo"}
+                </label>
+                <div className="flex items-center gap-3 mb-2">
+                  <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold cursor-pointer hover:bg-stone-800">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>
+                      {uploadingImage
+                        ? locale === "ar"
+                          ? "جارٍ الرفع..."
+                          : "Uploading..."
+                        : locale === "ar"
+                        ? "رفع صورة من الجهاز"
+                        : "Upload Image"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      onChange={(e) => handleImageUpload(e, "shop")}
+                      disabled={uploadingImage}
+                      className="hidden"
+                    />
+                  </label>
+                  {sImageUrl && (
+                    <img
+                      src={sImageUrl}
+                      alt=""
+                      className="w-12 h-12 rounded-lg object-cover border border-stone-200"
+                    />
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-3 pt-4 border-t border-stone-100">
+              <button
+                type="button"
+                onClick={() => setShowShopForm(false)}
+                className="px-5 py-2.5 rounded-full border border-stone-300 text-xs font-semibold text-stone-700"
+              >
+                {t.admin.cancel}
+              </button>
+              <button
+                type="submit"
+                className="px-6 py-2.5 rounded-full bg-stone-900 text-white text-xs font-bold hover:bg-stone-800"
+              >
+                {t.admin.save}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
       {/* Add / Edit Product Modal */}
       {showProductForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -1020,6 +1369,22 @@ export default function AdminPage() {
                   className="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm"
                 />
               </div>
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
+                  {locale === "ar" ? "المحل التابع له المنتج *" : "Shop / Store *"}
+                </label>
+                <select
+                  value={pShopId}
+                  onChange={(e) => setPShopId(Number(e.target.value))}
+                  className="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm font-semibold"
+                >
+                  {shops.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {locale === "ar" ? s.name_ar : s.name_en}
+                    </option>
+                  ))}
+                </select>
+              </div>
               <div>
                 <label className="block text-xs font-semibold text-stone-600 mb-1">
                   {t.filters.category}
@@ -1029,9 +1394,7 @@ export default function AdminPage() {
                   onChange={(e) => setPCategory(e.target.value as ProductCategory)}
                   className="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm"
                 >
-                  {(
-                    ["women", "men", "kids", "accessories", "footwear"] as ProductCategory[]
-                  ).map((c) => (
+                  {ALL_CATEGORIES.map((c) => (
                     <option key={c} value={c}>
                       {t.categories[c]}
                     </option>

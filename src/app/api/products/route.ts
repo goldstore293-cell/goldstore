@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDb, mapProductRow } from "@/lib/db";
+import { getDb, mapProductRow, type RawProductRow } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import type { Product } from "@/lib/types";
 
@@ -7,6 +7,7 @@ export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const category = searchParams.get("category") || "";
+    const shopId = Number(searchParams.get("shopId") || 0);
     const search = (searchParams.get("search") || "").trim().toLowerCase();
     const size = searchParams.get("size") || "";
     const color = (searchParams.get("color") || "").trim().toLowerCase();
@@ -15,12 +16,20 @@ export async function GET(req: Request) {
     const sort = searchParams.get("sort") || "featured";
 
     const db = getDb();
-    const rows = db.prepare("SELECT * FROM products ORDER BY id DESC").all() as Parameters<
-      typeof mapProductRow
-    >[0][];
+    const rows = db
+      .prepare(`
+        SELECT p.*, s.name_ar as shop_name_ar, s.name_en as shop_name_en
+        FROM products p
+        LEFT JOIN shops s ON p.shop_id = s.id
+        ORDER BY p.id DESC
+      `)
+      .all() as RawProductRow[];
 
     let products: Product[] = rows.map(mapProductRow);
 
+    if (shopId > 0) {
+      products = products.filter((p) => p.shop_id === shopId);
+    }
     if (category && category !== "all") {
       products = products.filter((p) => p.category === category);
     }
@@ -29,6 +38,8 @@ export async function GET(req: Request) {
         (p) =>
           p.name_ar.toLowerCase().includes(search) ||
           p.name_en.toLowerCase().includes(search) ||
+          p.shop_name_ar.toLowerCase().includes(search) ||
+          p.shop_name_en.toLowerCase().includes(search) ||
           p.description_ar.toLowerCase().includes(search) ||
           p.description_en.toLowerCase().includes(search)
       );
@@ -78,6 +89,7 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
+    const shop_id = Number(body.shop_id || 1);
     const name_ar = String(body.name_ar || "").trim();
     const name_en = String(body.name_en || "").trim();
     const description_ar = String(body.description_ar || "").trim();
@@ -87,7 +99,7 @@ export async function POST(req: Request) {
       body.original_price !== null && body.original_price !== "" && body.original_price !== undefined
         ? Number(body.original_price)
         : null;
-    const category = String(body.category || "women");
+    const category = String(body.category || "women_clothing");
     const sizes = Array.isArray(body.sizes) ? body.sizes : ["S", "M", "L"];
     const colors = Array.isArray(body.colors) && body.colors.length > 0
       ? body.colors
@@ -111,12 +123,13 @@ export async function POST(req: Request) {
     const res = db
       .prepare(`
         INSERT INTO products (
-          slug, name_ar, name_en, description_ar, description_en,
+          shop_id, slug, name_ar, name_en, description_ar, description_en,
           price, original_price, category, sizes_json, colors_json,
           image_url, stock, featured, is_new
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `)
       .run(
+        shop_id,
         slug,
         name_ar,
         name_en,
@@ -134,8 +147,12 @@ export async function POST(req: Request) {
       );
 
     const created = db
-      .prepare("SELECT * FROM products WHERE id = ?")
-      .get(Number(res.lastInsertRowid)) as Parameters<typeof mapProductRow>[0];
+      .prepare(`
+        SELECT p.*, s.name_ar as shop_name_ar, s.name_en as shop_name_en
+        FROM products p LEFT JOIN shops s ON p.shop_id = s.id
+        WHERE p.id = ?
+      `)
+      .get(Number(res.lastInsertRowid)) as RawProductRow;
 
     return NextResponse.json({ product: mapProductRow(created) }, { status: 201 });
   } catch (err) {

@@ -12,6 +12,8 @@ import {
   Check,
   Lock,
   ShoppingBag,
+  PhoneCall,
+  ShieldCheck,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { formatPrice } from "@/lib/i18n";
@@ -22,7 +24,6 @@ export default function CheckoutPage() {
     useStore();
 
   const [name, setName] = useState("");
-  const [shopName, setShopName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
@@ -60,7 +61,7 @@ export default function CheckoutPage() {
       : freeThreshold > 0 && cartSubtotal >= freeThreshold
       ? 0
       : (settings?.shipping_fee ?? 20);
-  const taxRate = settings?.tax_rate ?? 0.16;
+  const taxRate = settings?.tax_rate ?? 0;
   const taxAmount = Number((cartSubtotal * taxRate).toFixed(2));
   const total = Number((cartSubtotal + shippingFee + taxAmount).toFixed(2));
 
@@ -118,9 +119,7 @@ export default function CheckoutPage() {
           customer_phone: phone,
           shipping_city: city,
           shipping_address: address,
-          notes: shopName.trim()
-            ? `[${locale === "ar" ? "المحل" : "Shop"}: ${shopName.trim()}] ${notes}`.trim()
-            : notes,
+          notes,
           payment_method: paymentMethod,
           card_last4: cardNumber.replace(/\D/g, "").slice(-4),
           transfer_reference: transferRef.trim(),
@@ -249,17 +248,6 @@ export default function CheckoutPage() {
               </div>
               <div>
                 <label className="block text-xs font-semibold text-stone-600 mb-1.5">
-                  {locale === "ar" ? "اسم المحل التجاري / البوتيك (اختياري)" : "Shop / Boutique Name (Optional)"}
-                </label>
-                <input
-                  value={shopName}
-                  onChange={(e) => setShopName(e.target.value)}
-                  placeholder={locale === "ar" ? "مثال: بوتيك الأناقة" : "e.g. Elegance Boutique"}
-                  className="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-stone-900"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-1.5">
                   {t.checkout.email} *
                 </label>
                 <input
@@ -319,9 +307,34 @@ export default function CheckoutPage() {
 
           {/* Payment Method & Store Payment Account */}
           <section className="bg-white rounded-3xl border border-stone-200/80 p-6 sm:p-7">
-            <h2 className="text-lg font-bold text-stone-900 mb-5">
+            <h2 className="text-lg font-bold text-stone-900 mb-3">
               2. {t.checkout.paymentMethod}
             </h2>
+
+            {/* Prepayment & Trust Guarantee Banner */}
+            <div className="mb-5 p-4 rounded-2xl bg-[#FAF8F5] border border-[#C29B72]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5">
+                <ShieldCheck className="w-5 h-5 text-[#9A7B56] shrink-0 mt-0.5" />
+                <div className="text-xs text-stone-700 leading-relaxed">
+                  <div className="font-bold text-stone-900">
+                    {locale === "ar"
+                      ? "الدفع مسبقاً قبل الاستلام عبر الموقع"
+                      : "Online Prepayment Required Before Delivery"}
+                  </div>
+                  {locale === "ar"
+                    ? "لضمان ثقتك ومتابعة طلبك من المحل حتى التوصيل، تواصل معنا مباشرة في أي وقت:"
+                    : "For full confidence and live order support, reach us directly anytime:"}
+                </div>
+              </div>
+              <a
+                href={`tel:${settings?.support_phone || "0566802016"}`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-stone-900 text-white text-xs font-mono font-bold shrink-0 self-start sm:self-center"
+                dir="ltr"
+              >
+                <PhoneCall className="w-3.5 h-3.5 text-[#D8B48A]" />
+                {settings?.support_phone || "0566802016"}
+              </a>
+            </div>
 
             <div className="space-y-3">
               {/* PalPay Wallet */}
@@ -643,7 +656,7 @@ export default function CheckoutPage() {
               )}
 
               {/* Cash on Delivery */}
-              {(settings?.cod_enabled ?? true) && (
+              {(settings?.cod_enabled ?? false) && (
                 <div
                   className={`rounded-2xl border transition-all ${
                     paymentMethod === "cod"
@@ -691,6 +704,11 @@ export default function CheckoutPage() {
                   className="w-14 h-16 rounded-xl object-cover bg-stone-100 shrink-0"
                 />
                 <div className="flex-1 min-w-0">
+                  {item.shop_name_ar && (
+                    <div className="text-[11px] font-semibold text-[#9A7B56] truncate">
+                      {locale === "ar" ? item.shop_name_ar : item.shop_name_en}
+                    </div>
+                  )}
                   <div className="text-sm font-semibold text-stone-900 truncate">
                     {locale === "ar" ? item.name_ar : item.name_en}
                   </div>
