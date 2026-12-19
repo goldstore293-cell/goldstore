@@ -142,7 +142,7 @@ export function StorefrontClient() {
               <button
                 type="button"
                 onClick={() => {
-                  setCategory("women");
+                  setCategory("accessories");
                   document
                     .getElementById("catalog")
                     ?.scrollIntoView({ behavior: "smooth" });
@@ -165,12 +165,12 @@ export function StorefrontClient() {
             </div>
             <div>
               <div className="text-sm font-bold text-stone-900">
-                {locale === "ar" ? "شحن سريع وموثوق" : "Express Delivery"}
+                {locale === "ar" ? "توريد وتوصيل سريع للمحلات" : "Fast Supply to Retail Shops"}
               </div>
               <div className="text-xs text-stone-500">
                 {locale === "ar"
-                  ? "توصيل خلال 2-4 أيام لجميع المدن"
-                  : "2-4 business days nationwide"}
+                  ? "توصيل ثابت 20 ₪ لجميع المناطق والمدن"
+                  : "Flat-rate ₪20 delivery to all cities"}
               </div>
             </div>
           </div>
@@ -180,7 +180,7 @@ export function StorefrontClient() {
             </div>
             <div>
               <div className="text-sm font-bold text-stone-900">
-                {locale === "ar" ? "دفع آمن ومتعدد الخيارات" : "Secure Multi-Pay"}
+                {locale === "ar" ? "دفع آمن ومريح للتجار" : "Flexible B2B Payments"}
               </div>
               <div className="text-xs text-stone-500">
                 {locale === "ar"
@@ -195,12 +195,12 @@ export function StorefrontClient() {
             </div>
             <div>
               <div className="text-sm font-bold text-stone-900">
-                {locale === "ar" ? "استبدال وإرجاع مرن" : "14-Day Easy Returns"}
+                {locale === "ar" ? "موديلات حصرية للمحلات" : "Exclusive Boutique Styles"}
               </div>
               <div className="text-xs text-stone-500">
                 {locale === "ar"
-                  ? "ضمان الجودة واستبدال مجاني للمقاسات"
-                  : "Complimentary size exchanges"}
+                  ? "ملابس، أحذية وحقائب عصرية بكميات مرنة (قطعة أو دزينة)"
+                  : "Apparel, footwear & bags in flexible single or pack quantities"}
               </div>
             </div>
           </div>

@@ -20,6 +20,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
   const [selectedColor, setSelectedColor] = useState<ProductColor>(
     product?.colors[0] || { name_ar: "افتراضي", name_en: "Default", hex: "#1B1B1D" }
   );
+  const [quantity, setQuantity] = useState<number>(1);
 
   if (!product) return null;
 
@@ -46,8 +47,9 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
       image_url: product.image_url,
       size: activeSize,
       color: activeColor,
-      quantity: 1,
+      quantity: Math.max(1, Math.min(quantity, product.stock)),
     });
+    setQuantity(1);
     onClose();
     setCartOpen(true);
   };
@@ -178,6 +180,42 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
                     </button>
                   );
                 })}
+              </div>
+            </div>
+
+            {/* Wholesale Quantity Quick Selector */}
+            <div className="mt-5">
+              <div className="text-xs font-semibold text-stone-700 mb-2">
+                {locale === "ar" ? "الكمية المطلوبة (للمحلات والتجار)" : "Order Quantity (Wholesale / Sample)"}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {[
+                  { qty: 1, label: locale === "ar" ? "1 (عينة)" : "1 (Sample)" },
+                  { qty: 6, label: locale === "ar" ? "6 (نصف دزينة)" : "6 (Half Dozen)" },
+                  { qty: 12, label: locale === "ar" ? "12 (دزينة)" : "12 (Dozen)" },
+                ].map((opt) => (
+                  <button
+                    key={opt.qty}
+                    type="button"
+                    disabled={product.stock < opt.qty}
+                    onClick={() => setQuantity(opt.qty)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors disabled:opacity-40 ${
+                      quantity === opt.qty
+                        ? "bg-[#9A7B56] text-white border-[#9A7B56]"
+                        : "bg-stone-50 text-stone-700 border-stone-200 hover:border-stone-400"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+                <input
+                  type="number"
+                  min={1}
+                  max={Math.max(1, product.stock)}
+                  value={quantity}
+                  onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
+                  className="w-16 px-2.5 py-1.5 rounded-xl bg-stone-50 border border-stone-200 text-xs font-bold text-center"
+                />
               </div>
             </div>
           </div>

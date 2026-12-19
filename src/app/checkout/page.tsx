@@ -22,6 +22,7 @@ export default function CheckoutPage() {
     useStore();
 
   const [name, setName] = useState("");
+  const [shopName, setShopName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
@@ -117,7 +118,9 @@ export default function CheckoutPage() {
           customer_phone: phone,
           shipping_city: city,
           shipping_address: address,
-          notes,
+          notes: shopName.trim()
+            ? `[${locale === "ar" ? "المحل" : "Shop"}: ${shopName.trim()}] ${notes}`.trim()
+            : notes,
           payment_method: paymentMethod,
           card_last4: cardNumber.replace(/\D/g, "").slice(-4),
           transfer_reference: transferRef.trim(),
@@ -241,6 +244,17 @@ export default function CheckoutPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-stone-900"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-stone-600 mb-1.5">
+                  {locale === "ar" ? "اسم المحل التجاري / البوتيك (اختياري)" : "Shop / Boutique Name (Optional)"}
+                </label>
+                <input
+                  value={shopName}
+                  onChange={(e) => setShopName(e.target.value)}
+                  placeholder={locale === "ar" ? "مثال: بوتيك الأناقة" : "e.g. Elegance Boutique"}
                   className="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-stone-900"
                 />
               </div>
