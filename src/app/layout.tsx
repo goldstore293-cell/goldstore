@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cairo, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { MobileAppShell } from "@/components/MobileAppShell";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -19,12 +20,27 @@ const playfair = Playfair_Display({
   variable: "--font-playfair",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#171717",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
   title: "Gold Store | تسوّق من محلات الملابس والأحذية والعطور",
   description:
-    "Gold Store — سوق إلكتروني يضم أفضل محلات الملابس النسائية والرجالية والأطفال والأحذية والحقائب والعطور مع الطلب المباشر والدفع الآمن عبر PalPay و Jawwal Pay.",
+    "Gold Store — سوق إلكتروني وتطبيق جوال يضم أفضل محلات الملابس النسائية والرجالية والأطفال والأحذية والحقائب والعطور مع الدفع الآمن عبر PalPay و Jawwal Pay.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "Gold Store",
+    statusBarStyle: "black-translucent",
+  },
   icons: {
     icon: "/images/gold-store-logo.jpg",
+    apple: "/images/gold-store-logo.jpg",
   },
 };
 
@@ -35,13 +51,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} ${playfair.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#FAF8F5] text-stone-900">
+      <body className="min-h-screen flex flex-col bg-[#FAF8F5] text-stone-900 pb-16 md:pb-0">
         <StoreProvider>
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
           <CartDrawer />
           <WhatsAppButton />
+          <MobileAppShell />
         </StoreProvider>
       </body>
     </html>

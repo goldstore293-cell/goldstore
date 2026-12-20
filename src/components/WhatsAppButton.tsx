@@ -22,7 +22,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp"
-      className="fixed bottom-6 end-6 z-40 inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-4 py-3 rounded-full shadow-xl transition-transform hover:scale-105"
+      className="fixed bottom-20 md:bottom-6 end-4 md:end-6 z-40 inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-3.5 py-2.5 md:px-4 md:py-3 rounded-full shadow-xl transition-transform hover:scale-105"
     >
       <MessageCircle className="w-5 h-5 fill-current shrink-0" />
       <span className="text-xs font-bold whitespace-nowrap" dir="ltr">
