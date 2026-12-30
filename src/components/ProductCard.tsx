@@ -51,25 +51,25 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
   return (
     <article
       onClick={() => onQuickView(product)}
-      className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-stone-200/70 hover:border-stone-300 hover:shadow-lg transition-all duration-300 flex flex-col"
+      className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-[#E3D9C6] hover:border-[#C59D3B] hover:shadow-[0_14px_34px_rgba(20,20,22,0.1)] transition-all duration-300 flex flex-col"
     >
       {/* Image */}
-      <div className="relative aspect-[3/4] overflow-hidden bg-stone-100">
+      <div className="relative aspect-[3/4] overflow-hidden bg-[#EFECE6]">
         <img
           src={product.image_url}
           alt={title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
 
-        {/* Badges */}
+        {/* Luxury Badges */}
         <div className="absolute top-3 start-3 flex flex-col gap-1.5">
           {product.is_new && (
-            <span className="px-2.5 py-1 rounded-full bg-stone-900/90 text-white text-[11px] font-semibold tracking-wide">
+            <span className="px-2.5 py-1 rounded-full bg-[#09090B]/92 border border-[#D4AF37]/45 text-[#F3DC8A] text-[10px] font-bold tracking-wider uppercase">
               {t.product.new}
             </span>
           )}
           {hasDiscount && (
-            <span className="px-2.5 py-1 rounded-full bg-[#9A7B56] text-white text-[11px] font-semibold">
+            <span className="px-2.5 py-1 rounded-full bg-gold-gradient text-stone-950 text-[10px] font-bold shadow-xs">
               -{discountPct}%
             </span>
           )}
@@ -82,10 +82,10 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             e.stopPropagation();
             toggleWishlist(product.id);
           }}
-          className={`absolute top-3 end-3 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-colors ${
+          className={`absolute top-3 end-3 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-colors border ${
             isWished
-              ? "bg-rose-500 text-white"
-              : "bg-white/85 text-stone-700 hover:bg-white hover:text-rose-500"
+              ? "bg-[#9E2A3B] border-[#9E2A3B] text-white"
+              : "bg-[#09090B]/70 border-[#D4AF37]/30 text-[#F3DC8A] hover:bg-[#09090B]"
           }`}
           aria-label="Toggle Wishlist"
         >
@@ -98,7 +98,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             type="button"
             onClick={handleQuickAdd}
             disabled={product.stock <= 0}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-stone-900/95 text-white text-xs font-semibold hover:bg-stone-950 disabled:opacity-50"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-[#09090B]/95 border border-[#D4AF37]/50 text-[#F3DC8A] text-xs font-bold hover:bg-black disabled:opacity-50"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>{product.stock > 0 ? t.product.addToCart : t.product.outOfStock}</span>
@@ -109,7 +109,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               e.stopPropagation();
               onQuickView(product);
             }}
-            className="w-9 h-9 rounded-full bg-white/95 text-stone-800 flex items-center justify-center hover:bg-white"
+            className="w-9 h-9 rounded-full bg-white/95 border border-[#E3D9C6] text-stone-900 flex items-center justify-center hover:bg-white"
             aria-label={t.product.quickView}
           >
             <Eye className="w-4 h-4" />
@@ -120,7 +120,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
       {/* Info */}
       <div className="p-4 flex-1 flex flex-col justify-between">
         <div>
-          <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9A7B56] mb-1 max-w-full">
+          <div className="inline-flex items-center gap-1 text-[11px] font-bold text-[#9E781F] mb-1 max-w-full">
             <Store className="w-3 h-3 shrink-0" />
             <span className="truncate">
               {locale === "ar" ? product.shop_name_ar : product.shop_name_en}
@@ -128,19 +128,19 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
           </div>
           <div className="flex items-center justify-between gap-2 text-xs text-stone-500 mb-1">
             <span>{t.categories[product.category]}</span>
-            <span className="inline-flex items-center gap-1 text-stone-700 font-medium">
-              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+            <span className="inline-flex items-center gap-1 text-stone-700 font-semibold">
+              <Star className="w-3.5 h-3.5 fill-[#D4AF37] text-[#D4AF37]" />
               {product.rating.toFixed(1)}
             </span>
           </div>
-          <h3 className="text-sm sm:text-base font-semibold text-stone-900 line-clamp-1 group-hover:text-[#9A7B56] transition-colors">
+          <h3 className="text-sm sm:text-base font-bold text-[#141416] line-clamp-1 group-hover:text-[#9E781F] transition-colors">
             {title}
           </h3>
         </div>
 
-        <div className="mt-3 flex items-center justify-between gap-2">
+        <div className="mt-3 pt-2.5 border-t border-[#F0E9DC] flex items-center justify-between gap-2">
           <div className="flex items-baseline gap-2">
-            <span className="text-base font-bold text-stone-900">
+            <span className="text-base font-bold text-[#141416]">
               {formatPrice(product.price, locale, symAr, symEn)}
             </span>
             {hasDiscount && (

@@ -496,7 +496,7 @@ function seedDatabase(db: DatabaseSync) {
         colors: [
           { name_ar: "ذهبي كلاسيك", name_en: "Classic Gold", hex: "#C29B72" },
         ],
-        image_url: "/images/gold-store-logo.jpg",
+        image_url: "/images/luxury-hero-marble.jpg",
         stock: 25,
         featured: 1,
         is_new: 1,

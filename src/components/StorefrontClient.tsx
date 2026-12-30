@@ -151,42 +151,51 @@ export function StorefrontClient() {
 
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-stone-900">
+      {/* Luxury Black Marble & Gold Hero Section */}
+      <section className="relative overflow-hidden bg-[#09090B]">
         <div className="absolute inset-0">
           <img
-            src="/images/hero-banner.jpg"
-            alt={t.brand}
-            className="w-full h-full object-cover object-center opacity-75"
+            src="/images/luxury-hero-marble.jpg"
+            alt="Gold Store Luxury Collection"
+            className="w-full h-full object-cover object-center opacity-85"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/45 to-stone-950/20" />
+          {/* Rich obsidian directional scrim so headline is effortlessly readable */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/55 to-[#09090B]/35" />
+          <div className="absolute inset-0 bg-gradient-to-l from-[#09090B]/92 via-[#09090B]/60 to-transparent" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-36">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-stone-100 text-xs font-semibold tracking-wider border border-white/20">
-              <Sparkles className="w-3.5 h-3.5 text-[#D8B48A]" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#09090B]/70 backdrop-blur-md text-[#F3DC8A] text-xs font-semibold tracking-wider border border-[#D4AF37]/45 shadow-lg">
+              <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
               {t.hero.badge}
             </span>
 
-            <h1 className="mt-5 text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.18] font-serif-display">
+            <h1 className="mt-6 text-3xl sm:text-5xl lg:text-6xl font-bold text-[#FAF8F2] leading-[1.2] font-serif-display drop-shadow-sm">
               {t.hero.title}
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg text-stone-200/90 leading-relaxed max-w-xl">
+            <div className="mt-4 flex items-center gap-3">
+              <span className="h-px w-14 bg-gradient-to-l from-[#D4AF37] to-transparent" />
+              <span className="text-xs font-bold tracking-[0.2em] text-[#E9CF7C] uppercase">
+                {locale === "ar" ? "الفخامة في متناول يدك" : "Luxury Curated For You"}
+              </span>
+            </div>
+
+            <p className="mt-4 text-base sm:text-lg text-stone-200/90 leading-relaxed max-w-xl">
               {t.hero.subtitle}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
                 href="#shops"
-                className="px-7 py-3.5 rounded-full bg-white text-stone-950 text-sm font-bold hover:bg-stone-100 transition-colors shadow-lg"
+                className="px-8 py-3.5 rounded-full bg-gold-gradient text-stone-950 text-sm font-bold shadow-[0_8px_30px_rgba(212,175,55,0.32)] transition-transform hover:scale-[1.03]"
               >
                 {t.hero.ctaPrimary}
               </a>
               <a
                 href="#catalog"
-                className="px-7 py-3.5 rounded-full bg-white/15 backdrop-blur-md text-white border border-white/30 text-sm font-semibold hover:bg-white/25 transition-colors"
+                className="px-8 py-3.5 rounded-full bg-[#09090B]/65 backdrop-blur-md text-[#F3DC8A] border border-[#D4AF37]/50 text-sm font-semibold hover:bg-[#D4AF37]/15 hover:border-[#E9CF7C] transition-colors"
               >
                 {t.hero.ctaSecondary}
               </a>
@@ -195,18 +204,18 @@ export function StorefrontClient() {
         </div>
       </section>
 
-      {/* Value Proposition & Customer Trust Strip */}
-      <section className="bg-white border-b border-stone-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-start">
-          <div className="flex items-center justify-center sm:justify-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-[#9A7B56] shrink-0">
+      {/* Luxury Dark Trust & Support Strip */}
+      <section className="bg-[#101013] border-y border-[#D4AF37]/25 text-stone-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 sm:grid-cols-3 gap-5 text-center sm:text-start">
+          <div className="flex items-center justify-center sm:justify-start gap-3.5">
+            <div className="w-11 h-11 rounded-full bg-[#19191E] border border-[#D4AF37]/35 flex items-center justify-center text-[#E9CF7C] shrink-0">
               <Truck className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-sm font-bold text-stone-900">
+              <div className="text-sm font-bold text-[#FAF8F2]">
                 {locale === "ar" ? "توصيل سريع — 20 ₪ فقط" : "Fast Delivery — ₪20 Flat"}
               </div>
-              <div className="text-xs text-stone-500">
+              <div className="text-xs text-stone-400">
                 {locale === "ar"
                   ? "توصيل مباشر من المحل إلى باب منزلك"
                   : "Direct from your chosen shop to your door"}
@@ -214,15 +223,15 @@ export function StorefrontClient() {
             </div>
           </div>
 
-          <div className="flex items-center justify-center sm:justify-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-[#9A7B56] shrink-0">
+          <div className="flex items-center justify-center sm:justify-start gap-3.5">
+            <div className="w-11 h-11 rounded-full bg-[#19191E] border border-[#D4AF37]/35 flex items-center justify-center text-[#E9CF7C] shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-sm font-bold text-stone-900">
+              <div className="text-sm font-bold text-[#FAF8F2]">
                 {locale === "ar" ? "دفع آمن مسبق عبر الموقع" : "Secure Online Prepayment"}
               </div>
-              <div className="text-xs text-stone-500">
+              <div className="text-xs text-stone-400">
                 {locale === "ar"
                   ? "محفظة بال بي (PalPay)، جوال بي (Jawwal Pay)، وتحويل بنكي"
                   : "PalPay, Jawwal Pay & Bank Transfer"}
@@ -230,26 +239,31 @@ export function StorefrontClient() {
             </div>
           </div>
 
-          <div className="flex items-center justify-center sm:justify-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-700 shrink-0">
+          <div className="flex items-center justify-center sm:justify-start gap-3.5">
+            <div className="w-11 h-11 rounded-full bg-[#143629] border border-[#3FA375]/45 flex items-center justify-center text-[#8DE0B7] shrink-0">
               <PhoneCall className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-sm font-bold text-stone-900">
+              <div className="text-sm font-bold text-[#FAF8F2]">
                 {locale === "ar" ? "لضمان ثقتك والتواصل المباشر" : "Customer Trust & Support"}
               </div>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs font-mono font-bold">
-                <a href={`tel:${supportPhone}`} className="text-[#9A7B56] hover:underline" dir="ltr">
-                  📞 {supportPhone}
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-0.5 text-xs font-mono font-bold mt-0.5">
+                <a
+                  href={`tel:${supportPhone}`}
+                  className="text-[#E9CF7C] hover:underline"
+                  dir="ltr"
+                >
+                  {supportPhone}
                 </a>
+                <span className="text-[#D4AF37]/40">•</span>
                 <a
                   href="https://wa.me/970595854867"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-emerald-700 hover:underline"
+                  className="text-[#8DE0B7] hover:underline"
                   dir="ltr"
                 >
-                  💬 +970595854867
+                  +970595854867
                 </a>
               </div>
             </div>
@@ -257,109 +271,108 @@ export function StorefrontClient() {
         </div>
       </section>
 
-      {/* Participating Shops Section */}
-      <section
-        id="shops"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9A7B56] mb-1">
-              <Store className="w-4 h-4" />
-              <span>{locale === "ar" ? "اختر المحل وتصفح بضاعته" : "CHOOSE A SHOP"}</span>
+      {/* Participating Shops Section — Royal Obsidian Showcase */}
+      <section id="shops" className="bg-[#0C0C0F] border-b border-[#D4AF37]/25 py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#D4AF37] tracking-[0.14em] uppercase mb-1.5">
+                <Store className="w-4 h-4" />
+                <span>{locale === "ar" ? "اختر المحل وتصفح بضاعته" : "CHOOSE A BOUTIQUE"}</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold font-serif-display text-gold-gradient">
+                {locale === "ar" ? "المحلات المتوفرة في المتجر الذهبي" : "Featured Gold Store Shops"}
+              </h2>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-stone-900 font-serif-display">
-              {locale === "ar" ? "المحلات المتوفرة في Gold Store" : "Participating Shops"}
-            </h2>
+
+            {selectedShopId > 0 && (
+              <button
+                type="button"
+                onClick={() => setSelectedShopId(0)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#19191E] border border-[#D4AF37]/40 text-[#F3DC8A] text-xs font-semibold hover:bg-[#D4AF37] hover:text-stone-950 transition-colors self-start sm:self-auto"
+              >
+                <X className="w-3.5 h-3.5" />
+                {locale === "ar" ? "عرض منتجات جميع المحلات" : "Show All Shops"}
+              </button>
+            )}
           </div>
 
-          {selectedShopId > 0 && (
-            <button
-              type="button"
-              onClick={() => setSelectedShopId(0)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-stone-200/80 text-stone-800 text-xs font-semibold hover:bg-stone-300 self-start sm:self-auto"
-            >
-              <X className="w-3.5 h-3.5" />
-              {locale === "ar" ? "عرض منتجات جميع المحلات" : "Show All Shops"}
-            </button>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {shops.map((shop) => {
-            const isSelected = selectedShopId === shop.id;
-            return (
-              <button
-                key={shop.id}
-                type="button"
-                onClick={() => handleSelectShop(shop.id)}
-                className={`text-start group rounded-2xl overflow-hidden border transition-all duration-200 bg-white flex flex-col ${
-                  isSelected
-                    ? "border-stone-900 ring-2 ring-stone-900/15 shadow-md"
-                    : "border-stone-200/80 hover:border-stone-400 hover:shadow-sm"
-                }`}
-              >
-                <div className="relative h-32 w-full bg-stone-100 overflow-hidden">
-                  <img
-                    src={shop.image_url}
-                    alt={locale === "ar" ? shop.name_ar : shop.name_en}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
-                  <span className="absolute top-2.5 start-2.5 px-2.5 py-0.5 rounded-full bg-white/90 text-stone-900 text-[10px] font-bold">
-                    {t.categories[shop.specialty]}
-                  </span>
-                  {shop.city && (
-                    <span className="absolute bottom-2 start-2.5 inline-flex items-center gap-1 text-[11px] text-white/95 font-medium">
-                      <MapPin className="w-3 h-3" />
-                      {shop.city}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {shops.map((shop) => {
+              const isSelected = selectedShopId === shop.id;
+              return (
+                <button
+                  key={shop.id}
+                  type="button"
+                  onClick={() => handleSelectShop(shop.id)}
+                  className={`text-start group rounded-2xl overflow-hidden border transition-all duration-300 bg-[#141418] flex flex-col ${
+                    isSelected
+                      ? "border-[#E9CF7C] ring-2 ring-[#D4AF37]/30 shadow-[0_0_24px_rgba(212,175,55,0.2)]"
+                      : "border-[#D4AF37]/20 hover:border-[#D4AF37]/65 hover:shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+                  }`}
+                >
+                  <div className="relative h-32 w-full bg-stone-900 overflow-hidden">
+                    <img
+                      src={shop.image_url}
+                      alt={locale === "ar" ? shop.name_ar : shop.name_en}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#141418] via-black/25 to-transparent" />
+                    <span className="absolute top-2.5 start-2.5 px-2.5 py-0.5 rounded-full bg-[#09090B]/85 border border-[#D4AF37]/40 text-[#F3DC8A] text-[10px] font-bold backdrop-blur-xs">
+                      {t.categories[shop.specialty]}
                     </span>
-                  )}
-                </div>
-
-                <div className="p-3.5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-sm font-bold text-stone-900 line-clamp-1 group-hover:text-[#9A7B56] transition-colors">
-                      {locale === "ar" ? shop.name_ar : shop.name_en}
-                    </h3>
-                    <p className="text-xs text-stone-500 mt-1 line-clamp-2">
-                      {locale === "ar" ? shop.description_ar : shop.description_en}
-                    </p>
+                    {shop.city && (
+                      <span className="absolute bottom-2 start-2.5 inline-flex items-center gap-1 text-[11px] text-stone-200 font-medium">
+                        <MapPin className="w-3 h-3 text-[#D4AF37]" />
+                        {shop.city}
+                      </span>
+                    )}
                   </div>
-                  <div className="mt-3 pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] font-semibold">
-                    <span className="text-stone-500">
-                      {shop.products_count ?? 0} {t.filters.resultsCount}
-                    </span>
-                    <span className="text-[#9A7B56]">
-                      {locale === "ar" ? "دخول المحل ←" : "Enter Shop →"}
-                    </span>
+
+                  <div className="p-3.5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-sm font-bold text-[#FAF8F2] line-clamp-1 group-hover:text-[#E9CF7C] transition-colors">
+                        {locale === "ar" ? shop.name_ar : shop.name_en}
+                      </h3>
+                      <p className="text-xs text-stone-400 mt-1 line-clamp-2">
+                        {locale === "ar" ? shop.description_ar : shop.description_en}
+                      </p>
+                    </div>
+                    <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold">
+                      <span className="text-stone-400">
+                        {shop.products_count ?? 0} {t.filters.resultsCount}
+                      </span>
+                      <span className="text-[#E9CF7C]">
+                        {locale === "ar" ? "دخول المحل ←" : "Enter Shop →"}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </button>
-            );
-          })}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Catalog Section */}
+      {/* Catalog Section — Royal Champagne Alabaster */}
       <section
         id="catalog"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10"
       >
         {/* Active Shop Banner */}
         {selectedShop && (
-          <div className="mb-6 bg-stone-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mb-7 bg-[#0E0E11] border border-[#D4AF37]/40 text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
             <div className="flex items-center gap-4">
               <img
                 src={selectedShop.image_url}
                 alt={locale === "ar" ? selectedShop.name_ar : selectedShop.name_en}
-                className="w-14 h-14 rounded-xl object-cover border border-white/20 shrink-0"
+                className="w-14 h-14 rounded-xl object-cover border border-[#D4AF37]/40 shrink-0"
               />
               <div>
-                <div className="text-xs text-[#D8B48A] font-semibold">
+                <div className="text-xs text-[#E9CF7C] font-semibold">
                   {locale === "ar" ? "أنت تتصفح الآن منتجات محل:" : "Browsing Shop:"}
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold">
+                <h3 className="text-lg sm:text-xl font-bold text-[#FAF8F2]">
                   {locale === "ar" ? selectedShop.name_ar : selectedShop.name_en}
                 </h3>
                 <p className="text-xs text-stone-300 mt-0.5">
@@ -372,7 +385,7 @@ export function StorefrontClient() {
             <button
               type="button"
               onClick={() => setSelectedShopId(0)}
-              className="px-4 py-2 rounded-full bg-white text-stone-900 text-xs font-bold hover:bg-stone-100 self-start sm:self-center shrink-0"
+              className="px-4 py-2 rounded-full bg-gold-gradient text-stone-950 text-xs font-bold self-start sm:self-center shrink-0"
             >
               {locale === "ar" ? "العودة لجميع المحلات" : "All Shops"}
             </button>
@@ -382,14 +395,18 @@ export function StorefrontClient() {
         {/* Header & Category Tabs */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-stone-900 font-serif-display">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#9E781F] uppercase tracking-wider mb-1">
+              <span className="h-px w-6 bg-[#D4AF37]" />
+              <span>{locale === "ar" ? "تشكيلة منتقاة بعناية" : "CURATED SELECTION"}</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#141416] font-serif-display">
               {selectedShop
                 ? locale === "ar"
                   ? `منتجات ${selectedShop.name_ar}`
                   : `${selectedShop.name_en} Products`
                 : t.nav.shop}
             </h2>
-            <p className="text-sm text-stone-500 mt-1">
+            <p className="text-sm text-stone-600 mt-1">
               {products.length} {t.filters.resultsCount}
             </p>
           </div>
@@ -400,10 +417,10 @@ export function StorefrontClient() {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
                   category === cat
-                    ? "bg-stone-900 text-white shadow-sm"
-                    : "bg-white text-stone-700 border border-stone-200 hover:border-stone-400"
+                    ? "bg-[#09090B] text-[#F3DC8A] border border-[#D4AF37]/60 shadow-sm"
+                    : "bg-white text-stone-700 border border-[#DFD5C0] hover:border-[#B08A2D] hover:text-[#141416]"
                 }`}
               >
                 {t.categories[cat]}
@@ -413,10 +430,10 @@ export function StorefrontClient() {
         </div>
 
         {/* Search + Sort + Filter Toggle Bar */}
-        <div className="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-xs mb-6 space-y-4">
+        <div className="bg-white p-4 rounded-2xl border border-[#E3D9C6] shadow-[0_6px_24px_rgba(20,20,22,0.04)] mb-7 space-y-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-stone-400 absolute top-1/2 -translate-y-1/2 start-3.5" />
+              <Search className="w-4 h-4 text-[#9E781F] absolute top-1/2 -translate-y-1/2 start-3.5" />
               <input
                 type="text"
                 value={search}
@@ -426,14 +443,14 @@ export function StorefrontClient() {
                     ? "ابحث باسم المنتج أو اسم المحل (ملابس، أحذية، عطور...)"
                     : "Search by product or shop name..."
                 }
-                className="w-full ps-10 pe-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-stone-900"
+                className="w-full ps-10 pe-4 py-2.5 rounded-xl bg-[#FAF8F4] border border-[#E3D9C6] text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#B08A2D]"
               />
             </div>
 
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm text-stone-800 focus:outline-none focus:border-stone-900"
+              className="px-4 py-2.5 rounded-xl bg-[#FAF8F4] border border-[#E3D9C6] text-sm font-medium text-stone-800 focus:outline-none focus:border-[#B08A2D]"
             >
               <option value="featured">{t.filters.sortFeatured}</option>
               <option value="newest">{t.filters.sortNewest}</option>
@@ -446,8 +463,8 @@ export function StorefrontClient() {
               onClick={() => setShowFilters(!showFilters)}
               className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-semibold transition-colors ${
                 showFilters
-                  ? "bg-stone-900 text-white border-stone-900"
-                  : "bg-white text-stone-800 border-stone-200 hover:border-stone-400"
+                  ? "bg-[#09090B] text-[#F3DC8A] border-[#D4AF37]/60"
+                  : "bg-white text-stone-800 border-[#E3D9C6] hover:border-[#B08A2D]"
               }`}
             >
               <SlidersHorizontal className="w-4 h-4" />
@@ -456,9 +473,9 @@ export function StorefrontClient() {
           </div>
 
           {showFilters && (
-            <div className="pt-4 border-t border-stone-100 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="pt-4 border-t border-[#EFE8DA] grid grid-cols-1 md:grid-cols-3 gap-5">
               <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-2">
+                <label className="block text-xs font-semibold text-stone-700 mb-2">
                   {t.filters.size}
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -469,8 +486,8 @@ export function StorefrontClient() {
                       onClick={() => setSize(sz)}
                       className={`px-2.5 py-1 rounded-lg text-xs font-semibold border ${
                         size === sz
-                          ? "bg-stone-900 text-white border-stone-900"
-                          : "bg-stone-50 text-stone-700 border-stone-200 hover:border-stone-400"
+                          ? "bg-[#09090B] text-[#F3DC8A] border-[#D4AF37]/60"
+                          : "bg-[#FAF8F4] text-stone-700 border-[#E3D9C6] hover:border-[#B08A2D]"
                       }`}
                     >
                       {sz === "all" ? t.categories.all : sz}
@@ -480,7 +497,7 @@ export function StorefrontClient() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-2">
+                <label className="block text-xs font-semibold text-stone-700 mb-2">
                   {t.filters.color}
                 </label>
                 <div className="flex flex-wrap items-center gap-2">
@@ -489,8 +506,8 @@ export function StorefrontClient() {
                     onClick={() => setColor("all")}
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold border ${
                       color === "all"
-                        ? "bg-stone-900 text-white border-stone-900"
-                        : "bg-stone-50 text-stone-700 border-stone-200"
+                        ? "bg-[#09090B] text-[#F3DC8A] border-[#D4AF37]/60"
+                        : "bg-[#FAF8F4] text-stone-700 border-[#E3D9C6]"
                     }`}
                   >
                     {t.categories.all}
@@ -505,7 +522,7 @@ export function StorefrontClient() {
                       title={locale === "ar" ? c.name_ar : c.name_en}
                       className={`w-7 h-7 rounded-full border-2 transition-transform ${
                         color === c.hex.toLowerCase()
-                          ? "border-stone-900 scale-110"
+                          ? "border-[#B08A2D] scale-110 ring-2 ring-[#D4AF37]/30"
                           : "border-stone-200"
                       }`}
                       style={{ backgroundColor: c.hex }}
@@ -515,7 +532,7 @@ export function StorefrontClient() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-2">
+                <label className="block text-xs font-semibold text-stone-700 mb-2">
                   {t.filters.priceRange}
                 </label>
                 <div className="flex items-center gap-2">
@@ -525,7 +542,7 @@ export function StorefrontClient() {
                     value={minPrice}
                     onChange={(e) => setMinPrice(e.target.value)}
                     placeholder={t.filters.minPrice}
-                    className="w-full px-3 py-1.5 rounded-lg bg-stone-50 border border-stone-200 text-xs"
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#FAF8F4] border border-[#E3D9C6] text-xs"
                   />
                   <span className="text-stone-400">-</span>
                   <input
@@ -534,12 +551,12 @@ export function StorefrontClient() {
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(e.target.value)}
                     placeholder={t.filters.maxPrice}
-                    className="w-full px-3 py-1.5 rounded-lg bg-stone-50 border border-stone-200 text-xs"
+                    className="w-full px-3 py-1.5 rounded-lg bg-[#FAF8F4] border border-[#E3D9C6] text-xs"
                   />
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200 text-xs font-semibold shrink-0"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#EFE8DA] text-stone-800 hover:bg-[#E3D9C6] text-xs font-semibold shrink-0"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     {t.filters.reset}
@@ -556,24 +573,24 @@ export function StorefrontClient() {
             {Array.from({ length: 8 }).map((_, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-stone-200 overflow-hidden animate-pulse"
+                className="bg-white rounded-2xl border border-[#E3D9C6] overflow-hidden animate-pulse"
               >
-                <div className="aspect-[3/4] bg-stone-200" />
+                <div className="aspect-[3/4] bg-[#ECE5D8]" />
                 <div className="p-4 space-y-2.5">
-                  <div className="h-3 w-1/3 bg-stone-200 rounded" />
-                  <div className="h-4 w-3/4 bg-stone-200 rounded" />
-                  <div className="h-4 w-1/2 bg-stone-200 rounded" />
+                  <div className="h-3 w-1/3 bg-[#ECE5D8] rounded" />
+                  <div className="h-4 w-3/4 bg-[#ECE5D8] rounded" />
+                  <div className="h-4 w-1/2 bg-[#ECE5D8] rounded" />
                 </div>
               </div>
             ))}
           </div>
         ) : products.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-stone-200 p-14 text-center">
+          <div className="bg-white rounded-2xl border border-[#E3D9C6] p-14 text-center">
             <p className="text-stone-600 font-medium">{t.filters.noResults}</p>
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-4 px-5 py-2 rounded-full bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800"
+              className="mt-4 px-5 py-2 rounded-full bg-[#09090B] text-[#F3DC8A] text-xs font-semibold hover:bg-stone-800"
             >
               {t.filters.reset}
             </button>

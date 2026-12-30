@@ -42,6 +42,7 @@ interface AdminStats {
 }
 
 const IMAGE_PRESETS = [
+  "/images/luxury-hero-marble.jpg",
   "/images/women-coat.jpg",
   "/images/men-jacket.jpg",
   "/images/women-dress.jpg",

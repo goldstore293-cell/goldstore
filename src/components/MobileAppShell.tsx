@@ -35,7 +35,6 @@ export function MobileAppShell() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // Register Service Worker for Android/iOS PWA support
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
@@ -69,8 +68,6 @@ export function MobileAppShell() {
         setDeferredPrompt(null);
         setBannerDismissed(true);
       }
-    } else if (isIos) {
-      setShowIosGuide(true);
     } else {
       setShowIosGuide(true);
     }
@@ -85,16 +82,18 @@ export function MobileAppShell() {
 
   return (
     <>
-      {/* Install App Banner (visible on mobile browsers when not yet installed) */}
+      {/* Install App Banner (mobile browsers when not yet installed) */}
       {!isStandalone && !bannerDismissed && (deferredPrompt || isIos) && (
-        <div className="md:hidden fixed top-20 inset-x-3 z-40 bg-stone-950 text-white rounded-2xl p-3.5 shadow-2xl border border-[#C29B72]/40 flex items-center gap-3">
-          <img
-            src="/images/gold-store-logo.jpg"
-            alt="Gold Store"
-            className="w-11 h-11 rounded-xl object-cover bg-black border border-[#C29B72]/50 shrink-0"
-          />
+        <div className="md:hidden fixed top-24 inset-x-3 z-40 bg-[#09090B] text-white rounded-2xl p-3.5 shadow-2xl border border-[#D4AF37]/45 flex items-center gap-3">
+          <div className="w-11 h-11 rounded-full bg-black border border-[#D4AF37]/50 overflow-hidden shrink-0 flex items-center justify-center">
+            <img
+              src="/images/gold-store-emblem-dark.jpg"
+              alt="Gold Store"
+              className="w-full h-full object-contain scale-105"
+            />
+          </div>
           <div className="flex-1 min-w-0">
-            <div className="text-xs font-bold text-white truncate">
+            <div className="text-xs font-bold text-[#F3DC8A] truncate">
               {locale === "ar" ? "تطبيق Gold Store على جوالك" : "Gold Store Mobile App"}
             </div>
             <div className="text-[11px] text-stone-300 truncate">
@@ -106,7 +105,7 @@ export function MobileAppShell() {
           <button
             type="button"
             onClick={handleInstallClick}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#C29B72] text-stone-950 text-xs font-bold shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-gold-gradient text-stone-950 text-xs font-bold shrink-0"
           >
             <Download className="w-3.5 h-3.5" />
             {locale === "ar" ? "تثبيت" : "Install"}
@@ -126,18 +125,20 @@ export function MobileAppShell() {
       {showIosGuide && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-black/55"
+            className="fixed inset-0 bg-black/65 backdrop-blur-xs"
             onClick={() => setShowIosGuide(false)}
           />
-          <div className="relative z-10 bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+          <div className="relative z-10 bg-[#121215] text-stone-100 border border-[#D4AF37]/35 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <img
-                  src="/images/gold-store-logo.jpg"
-                  alt="Gold Store"
-                  className="w-10 h-10 rounded-xl object-cover bg-black"
-                />
-                <h3 className="text-base font-bold text-stone-900">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-black border border-[#D4AF37]/50 overflow-hidden shrink-0">
+                  <img
+                    src="/images/gold-store-emblem-dark.jpg"
+                    alt="Gold Store"
+                    className="w-full h-full object-contain scale-105"
+                  />
+                </div>
+                <h3 className="text-base font-bold text-[#F3DC8A]">
                   {locale === "ar"
                     ? "تثبيت تطبيق Gold Store"
                     : "Install Gold Store App"}
@@ -146,31 +147,31 @@ export function MobileAppShell() {
               <button
                 type="button"
                 onClick={() => setShowIosGuide(false)}
-                className="p-1.5 rounded-full hover:bg-stone-100"
+                className="p-1.5 rounded-full hover:bg-white/10 text-stone-300"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs sm:text-sm text-stone-700">
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-stone-50">
-                <Share className="w-4 h-4 text-[#9A7B56] shrink-0 mt-0.5" />
+            <div className="space-y-3 text-xs sm:text-sm text-stone-200">
+              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white/5 border border-white/10">
+                <Share className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
                 <span>
                   {locale === "ar"
                     ? "على آيفون (Safari): اضغط على زر المشاركة في أسفل الشاشة."
                     : "On iPhone (Safari): Tap the Share button at the bottom of your screen."}
                 </span>
               </div>
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-stone-50">
-                <PlusSquare className="w-4 h-4 text-[#9A7B56] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white/5 border border-white/10">
+                <PlusSquare className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
                 <span>
                   {locale === "ar"
                     ? 'اختر "إضافة إلى الشاشة الرئيسية" (Add to Home Screen) ثم اضغط "إضافة".'
                     : 'Select "Add to Home Screen" and tap "Add".'}
                 </span>
               </div>
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-stone-50">
-                <Download className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white/5 border border-white/10">
+                <Download className="w-4 h-4 text-[#7AD3A8] shrink-0 mt-0.5" />
                 <span>
                   {locale === "ar"
                     ? 'على أندرويد (Chrome): اضغط القائمة (⋮) ثم اختر "تثبيت التطبيق" (Install App).'
@@ -182,7 +183,7 @@ export function MobileAppShell() {
             <button
               type="button"
               onClick={() => setShowIosGuide(false)}
-              className="w-full py-2.5 rounded-full bg-stone-900 text-white text-xs font-bold"
+              className="w-full py-2.5 rounded-full bg-gold-gradient text-stone-950 text-xs font-bold"
             >
               {locale === "ar" ? "فهمت" : "Got it"}
             </button>
@@ -190,16 +191,16 @@ export function MobileAppShell() {
         </div>
       )}
 
-      {/* Native-style Mobile Bottom Tab Bar */}
+      {/* Native-style Obsidian & Gold Mobile Bottom Tab Bar */}
       <nav
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#09090B]/95 backdrop-blur-md border-t border-[#D4AF37]/25 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_rgba(0,0,0,0.45)]"
       >
         <div className="grid grid-cols-5 h-16 items-center">
           <Link
             href="/"
             className={`flex flex-col items-center justify-center gap-1 text-[10px] font-semibold ${
-              pathname === "/" ? "text-[#9A7B56]" : "text-stone-500"
+              pathname === "/" ? "text-[#E9CF7C]" : "text-stone-400"
             }`}
           >
             <Home className="w-5 h-5" />
@@ -208,7 +209,7 @@ export function MobileAppShell() {
 
           <Link
             href="/#shops"
-            className="flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-stone-500 hover:text-[#9A7B56]"
+            className="flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-stone-400 hover:text-[#E9CF7C]"
           >
             <Store className="w-5 h-5" />
             <span>{t.nav.shops}</span>
@@ -217,12 +218,12 @@ export function MobileAppShell() {
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="relative flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-stone-700"
+            className="relative flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-stone-200"
           >
             <div className="relative">
-              <ShoppingBag className="w-5 h-5" />
+              <ShoppingBag className="w-5 h-5 text-[#E9CF7C]" />
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -end-2 min-w-[16px] h-4 px-1 rounded-full bg-[#9A7B56] text-white text-[10px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1.5 -end-2 min-w-[16px] h-4 px-1 rounded-full bg-[#D4AF37] text-stone-950 text-[10px] font-bold flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
@@ -233,7 +234,7 @@ export function MobileAppShell() {
           <Link
             href="/account"
             className={`flex flex-col items-center justify-center gap-1 text-[10px] font-semibold ${
-              pathname === "/account" ? "text-[#9A7B56]" : "text-stone-500"
+              pathname === "/account" ? "text-[#E9CF7C]" : "text-stone-400"
             }`}
           >
             <UserIcon className="w-5 h-5" />
@@ -244,7 +245,7 @@ export function MobileAppShell() {
             <button
               type="button"
               onClick={handleInstallClick}
-              className="flex flex-col items-center justify-center gap-1 text-[10px] font-bold text-[#9A7B56]"
+              className="flex flex-col items-center justify-center gap-1 text-[10px] font-bold text-[#E9CF7C]"
             >
               <Download className="w-5 h-5" />
               <span>{locale === "ar" ? "التطبيق" : "App"}</span>
@@ -253,7 +254,7 @@ export function MobileAppShell() {
             <Link
               href="/admin"
               className={`flex flex-col items-center justify-center gap-1 text-[10px] font-semibold ${
-                pathname === "/admin" ? "text-[#9A7B56]" : "text-stone-500"
+                pathname === "/admin" ? "text-[#E9CF7C]" : "text-stone-400"
               }`}
             >
               <ShieldCheck className="w-5 h-5" />

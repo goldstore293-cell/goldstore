@@ -1,8 +1,8 @@
-const CACHE_NAME = "gold-store-v1";
+const CACHE_NAME = "gold-store-v2";
 const STATIC_ASSETS = [
   "/",
-  "/images/gold-store-logo.jpg",
-  "/images/hero-banner.jpg",
+  "/images/gold-store-emblem-dark.jpg",
+  "/images/luxury-hero-marble.jpg",
 ];
 
 self.addEventListener("install", (event) => {

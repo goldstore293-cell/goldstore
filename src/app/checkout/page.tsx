@@ -339,7 +339,7 @@ export default function CheckoutPage() {
                   href="https://wa.me/970595854867"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#25D366] text-white text-xs font-mono font-bold"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-l from-[#14533C] to-[#1B6B4D] border border-[#D4AF37]/50 text-[#FAF8F2] text-xs font-mono font-bold hover:border-[#E9CF7C] transition-colors"
                   dir="ltr"
                 >
                   WhatsApp +970595854867

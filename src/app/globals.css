@@ -1,11 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf8f5;
-  --foreground: #171717;
+  --background: #f5f1e8;
+  --foreground: #141416;
   --surface: #ffffff;
-  --accent: #9a7b56;
-  --border: #e7e2da;
+  --obsidian: #09090b;
+  --obsidian-soft: #121215;
+  --gold: #d4af37;
+  --gold-light: #e9cf7c;
+  --gold-deep: #9e781f;
+  --accent: #b08a2d;
+  --border: #e3d9c6;
 }
 
 html {
@@ -21,6 +26,21 @@ body {
 
 .font-serif-display {
   font-family: var(--font-playfair), var(--font-cairo), serif;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f5e29c 0%, #d4af37 50%, #aa801c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #e8ca6f 0%, #d4af37 52%, #b08620 100%);
+}
+
+.bg-gold-gradient:hover {
+  background: linear-gradient(135deg, #f0d784 0%, #dcba47 52%, #ba8f25 100%);
 }
 
 @keyframes fadeIn {

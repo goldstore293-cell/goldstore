@@ -3,7 +3,7 @@ import type { Locale, OrderStatus, PaymentMethod, PaymentStatus, ProductCategory
 export const translations = {
   ar: {
     brand: "Gold Store",
-    brandSub: "جولد ستور للأزياء",
+    brandSub: "المتجر الذهبي",
     nav: {
       home: "الرئيسية",
       shops: "المحلات",
@@ -201,7 +201,7 @@ export const translations = {
   },
   en: {
     brand: "Gold Store",
-    brandSub: "MODERN FASHION",
+    brandSub: "LUXURY MARKETPLACE",
     nav: {
       home: "Home",
       shops: "Shops",

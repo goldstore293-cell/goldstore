@@ -10,7 +10,7 @@ import { MobileAppShell } from "@/components/MobileAppShell";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   variable: "--font-cairo",
 });
 
@@ -21,7 +21,7 @@ const playfair = Playfair_Display({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#171717",
+  themeColor: "#09090B",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -29,9 +29,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Gold Store | تسوّق من محلات الملابس والأحذية والعطور",
+  title: "Gold Store | المتجر الذهبي للأزياء والعطور والأحذية",
   description:
-    "Gold Store — سوق إلكتروني وتطبيق جوال يضم أفضل محلات الملابس النسائية والرجالية والأطفال والأحذية والحقائب والعطور مع الدفع الآمن عبر PalPay و Jawwal Pay.",
+    "Gold Store — المتجر الذهبي يجمع أفضل محلات الملابس النسائية والرجالية والأطفال والأحذية والحقائب والعطور مع الطلب المباشر والدفع الآمن عبر PalPay و Jawwal Pay.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
@@ -39,8 +39,8 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   icons: {
-    icon: "/images/gold-store-logo.jpg",
-    apple: "/images/gold-store-logo.jpg",
+    icon: "/images/gold-store-emblem-dark.jpg",
+    apple: "/images/gold-store-emblem-dark.jpg",
   },
 };
 
@@ -51,7 +51,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} ${playfair.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#FAF8F5] text-stone-900 pb-16 md:pb-0">
+      <body className="min-h-screen flex flex-col bg-[#F5F1E8] text-stone-900 pb-16 md:pb-0">
         <StoreProvider>
           <Navbar />
           <main className="flex-1">{children}</main>
