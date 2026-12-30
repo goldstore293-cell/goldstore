@@ -149,6 +149,24 @@ export function StorefrontClient() {
 
   const supportPhone = settings?.support_phone || "0566802016";
 
+  const formatCity = (city: string) => {
+    const trimmed = city.trim();
+    if (locale === "en") {
+      if (!trimmed || trimmed === "غزة" || trimmed === "مدينة غزة" || trimmed.toLowerCase() === "gaza") {
+        return "Gaza";
+      }
+      return trimmed;
+    }
+    return trimmed || "غزة";
+  };
+
+  const formatCountLabel = (count: number) => {
+    if (locale === "en") {
+      return `${count} ${count === 1 ? "item" : "items"}`;
+    }
+    return `${count} ${t.filters.resultsCount}`;
+  };
+
   return (
     <div>
       {/* Luxury Black Marble & Gold Hero Section */}
@@ -324,7 +342,7 @@ export function StorefrontClient() {
                     {shop.city && (
                       <span className="absolute bottom-2 start-2.5 inline-flex items-center gap-1 text-[11px] text-stone-200 font-medium">
                         <MapPin className="w-3 h-3 text-[#D4AF37]" />
-                        {shop.city}
+                        {formatCity(shop.city)}
                       </span>
                     )}
                   </div>
@@ -340,7 +358,7 @@ export function StorefrontClient() {
                     </div>
                     <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold">
                       <span className="text-stone-400">
-                        {shop.products_count ?? 0} {t.filters.resultsCount}
+                        {formatCountLabel(shop.products_count ?? 0)}
                       </span>
                       <span className="text-[#E9CF7C]">
                         {locale === "ar" ? "دخول المحل ←" : "Enter Shop →"}
@@ -407,7 +425,7 @@ export function StorefrontClient() {
                 : t.nav.shop}
             </h2>
             <p className="text-sm text-stone-600 mt-1">
-              {products.length} {t.filters.resultsCount}
+              {formatCountLabel(products.length)}
             </p>
           </div>
 

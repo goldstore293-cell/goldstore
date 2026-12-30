@@ -161,7 +161,7 @@ export default function AdminPage() {
     setSDescAr("");
     setSDescEn("");
     setSSpecialty("women_clothing");
-    setSCity("");
+    setSCity("غزة");
     setSImageUrl("/images/women-coat.jpg");
     setShowShopForm(true);
   };
@@ -577,7 +577,8 @@ export default function AdminPage() {
                     {locale === "ar" ? s.name_ar : s.name_en}
                   </h3>
                   <p className="text-xs text-stone-500 mt-1">
-                    {s.city} • {s.products_count ?? 0} {t.filters.resultsCount}
+                    {locale === "en" && s.city === "غزة" ? "Gaza" : s.city} • {s.products_count ?? 0}{" "}
+                    {locale === "en" ? ((s.products_count ?? 0) === 1 ? "item" : "items") : t.filters.resultsCount}
                   </p>
                   <p className="text-xs text-stone-600 mt-2 line-clamp-2">
                     {locale === "ar" ? s.description_ar : s.description_en}

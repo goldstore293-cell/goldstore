@@ -214,7 +214,7 @@ function seedDatabase(db: DatabaseSync) {
         description_ar: "أحدث المعاطف والفساتين والبليزرات النسائية العصرية بخامات راقية.",
         description_en: "Modern coats, silk dresses, and tailored blazers for women.",
         specialty: "women_clothing",
-        city: "رام الله",
+        city: "غزة",
         image_url: "/images/women-coat.jpg",
       },
       {
@@ -224,7 +224,7 @@ function seedDatabase(db: DatabaseSync) {
         description_ar: "تشكيلة مميزة من الجاكيتات والكنزات والملابس الرجالية الأنيقة.",
         description_en: "Refined jackets, knitwear, and contemporary menswear essentials.",
         specialty: "men_clothing",
-        city: "نابلس",
+        city: "غزة",
         image_url: "/images/men-jacket.jpg",
       },
       {
@@ -234,7 +234,7 @@ function seedDatabase(db: DatabaseSync) {
         description_ar: "أحذية رجالية ونسائية جلدية وشامواه مريحة وعصرية لجميع المناسبات.",
         description_en: "Handcrafted leather and suede footwear for men and women.",
         specialty: "men_shoes",
-        city: "الخليل",
+        city: "غزة",
         image_url: "/images/footwear-loafers.jpg",
       },
       {
@@ -244,7 +244,7 @@ function seedDatabase(db: DatabaseSync) {
         description_ar: "أطقم وملابس أطفال قطنية مريحة وأنيقة لجميع الأعمار.",
         description_en: "Soft organic cotton outfits and boutique clothing for kids.",
         specialty: "kids_clothing",
-        city: "بيت لحم",
+        city: "غزة",
         image_url: "/images/kids-set.jpg",
       },
       {
@@ -254,7 +254,7 @@ function seedDatabase(db: DatabaseSync) {
         description_ar: "أرقى العطور الثابتة والحقائب الجلدية النسائية العصرية.",
         description_en: "Signature long-lasting perfumes and structured leather bags.",
         specialty: "perfumes",
-        city: "رام الله",
+        city: "غزة",
         image_url: "/images/accessories-bag.jpg",
       },
     ];

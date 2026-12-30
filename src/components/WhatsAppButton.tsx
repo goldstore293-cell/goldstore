@@ -1,12 +1,15 @@
 "use client";
 
 import React from "react";
+import { usePathname } from "next/navigation";
 import { useStore } from "@/context/StoreContext";
 
 export function WhatsAppButton() {
   const { locale } = useStore();
+  const pathname = usePathname();
   const whatsappDisplay = "+970595854867";
   const whatsappDigits = "970595854867";
+  const isCheckout = pathname === "/checkout";
 
   const text =
     locale === "ar"
@@ -15,13 +18,17 @@ export function WhatsAppButton() {
 
   const href = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(text)}`;
 
+  const positionClass = isCheckout
+    ? "hidden md:inline-flex md:fixed md:bottom-6 md:start-6 z-40"
+    : "fixed bottom-20 md:bottom-6 end-4 md:end-6 z-40 inline-flex";
+
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp"
-      className="fixed bottom-20 md:bottom-6 end-4 md:end-6 z-40 group inline-flex items-center gap-2.5 bg-gradient-to-l from-[#14533C] via-[#1B6B4D] to-[#14533C] hover:from-[#186347] hover:to-[#186347] text-[#FAF8F2] px-3.5 py-2.5 md:px-4 md:py-3 rounded-full border border-[#D4AF37]/65 shadow-[0_8px_28px_rgba(0,0,0,0.4)] ring-1 ring-[#1B6B4D]/40 transition-all duration-300 hover:scale-[1.04] hover:border-[#E9CF7C]"
+      className={`${positionClass} group items-center gap-2.5 bg-gradient-to-l from-[#14533C] via-[#1B6B4D] to-[#14533C] hover:from-[#186347] hover:to-[#186347] text-[#FAF8F2] px-3.5 py-2.5 md:px-4 md:py-3 rounded-full border border-[#D4AF37]/65 shadow-[0_8px_28px_rgba(0,0,0,0.4)] ring-1 ring-[#1B6B4D]/40 transition-all duration-300 hover:scale-[1.04] hover:border-[#E9CF7C]`}
     >
       <span className="w-7 h-7 rounded-full bg-[#FAF8F2]/12 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
         <svg
